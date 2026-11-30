@@ -41,7 +41,7 @@ Language|Course homepage                                                        
 - 🇬🇧 [Blender workshop](https://github.com/richelbilderbeek/blender_workshop)
 - 🇬🇧 [Build a minimal Pi clock workshop](https://github.com/richelbilderbeek/build_minimal_pi_clock_workshop)
 - 🇬🇧 [Create a plot using ggplot2 course](https://github.com/richelbilderbeek/create_plot_using_ggplot2_course)
-- 🇬🇧 [Doing open science collaboratively course](https://github.com/richelbilderbeek/doing_open_science_collaboratively_course)
+- 🇬🇧 Doing open science collaboratively course
 - 🇸🇪 [Grundkurs i Blender](https://github.com/richelbilderbeek/grundkurs_i_blender)
 - 🇸🇪 [Lödningskurs](https://github.com/richelbilderbeek/loedningskurs)
 - 🇸🇪 [Matlagningkurs](https://github.com/richelbilderbeek/matlagningkurs)
