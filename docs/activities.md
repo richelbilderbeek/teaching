@@ -36,22 +36,22 @@ Language|Course homepage                                                        
 
 ## Workshops and courses
 
-- [Arduino för ungdomar](https://github.com/richelbilderbeek/arduino_foer_ungdomar)
-- [Arduino workshop](https://github.com/richelbilderbeek/arduino_workshop)
-- [Blender workshop](https://github.com/richelbilderbeek/blender_workshop)
-- [Build a minimal Pi clock workshop](https://github.com/richelbilderbeek/build_minimal_pi_clock_workshop)
-- [Create a plot using ggplot2 course](https://github.com/richelbilderbeek/create_plot_using_ggplot2_course)
-- [Doing open science collaboratively course](https://github.com/richelbilderbeek/doing_open_science_collaboratively_course)
-- [Grundkurs i Blender](https://github.com/richelbilderbeek/grundkurs_i_blender)
-- [Lödningskurs](https://github.com/richelbilderbeek/loedningskurs)
-- [Matlagningkurs](https://github.com/richelbilderbeek/matlagningkurs)
-- [NAISS Swestore course](https://github.com/richelbilderbeek/naiss_swestore_course)
-- [OpenSCAD kurs](https://github.com/uppsala-makerspace/openscad_kurs)
-- [Print on a T-shirt workshop](https://github.com/richelbilderbeek/print_on_t_shirt_workshop)
-- [Uppsala Makerspace laser cutter guide](https://github.com/uppsala-makerspace/laser_cutter_guide)
-- [Vevor vinyl cutter to T-shirt manual](https://github.com/richelbilderbeek/vevor_vinyl_cutter_to_t_shirt_manual)
-- [3D printing workshop](https://github.com/richelbilderbeek/3d_printing_workshop)
-- [3D-skrivningskurs](https://github.com/richelbilderbeek/3d_skrivningskurs)
+- 🇸🇪 [Arduino för ungdomar](https://github.com/richelbilderbeek/arduino_foer_ungdomar)
+- 🇬🇧 [Arduino workshop](https://github.com/richelbilderbeek/arduino_workshop)
+- 🇬🇧 [Blender workshop](https://github.com/richelbilderbeek/blender_workshop)
+- 🇬🇧 [Build a minimal Pi clock workshop](https://github.com/richelbilderbeek/build_minimal_pi_clock_workshop)
+- 🇬🇧 [Create a plot using ggplot2 course](https://github.com/richelbilderbeek/create_plot_using_ggplot2_course)
+- 🇬🇧 [Doing open science collaboratively course](https://github.com/richelbilderbeek/doing_open_science_collaboratively_course)
+- 🇸🇪 [Grundkurs i Blender](https://github.com/richelbilderbeek/grundkurs_i_blender)
+- 🇸🇪 [Lödningskurs](https://github.com/richelbilderbeek/loedningskurs)
+- 🇸🇪 [Matlagningkurs](https://github.com/richelbilderbeek/matlagningkurs)
+- 🇬🇧 [NAISS Swestore course](https://github.com/richelbilderbeek/naiss_swestore_course)
+- 🇸🇪 [OpenSCAD kurs](https://github.com/uppsala-makerspace/openscad_kurs)
+- 🇬🇧 [Print on a T-shirt workshop](https://github.com/richelbilderbeek/print_on_t_shirt_workshop)
+- 🇬🇧 [Uppsala Makerspace laser cutter guide](https://github.com/uppsala-makerspace/laser_cutter_guide)
+- 🇬🇧 [Vevor vinyl cutter to T-shirt manual](https://github.com/richelbilderbeek/vevor_vinyl_cutter_to_t_shirt_manual)
+- 🇬🇧 [3D printing workshop](https://github.com/richelbilderbeek/3d_printing_workshop)
+- 🇸🇪 [3D-skrivningskurs](https://github.com/richelbilderbeek/3d_skrivningskurs)
 
 ## Course material
 
