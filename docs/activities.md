@@ -34,6 +34,30 @@ Language|Course homepage                                                        
 
 <!-- markdownlint-enable MD013 -->
 
+## Workshops and courses
+
+- [Arduino för ungdomar](https://github.com/richelbilderbeek/arduino_foer_ungdomar)
+- [Arduino workshop](https://github.com/richelbilderbeek/arduino_workshop)
+- [Blender workshop](https://github.com/richelbilderbeek/blender_workshop)
+- [Build a minimal Pi clock workshop](https://github.com/richelbilderbeek/build_minimal_pi_clock_workshop)
+- [Create a plot using ggplot2 course](https://github.com/richelbilderbeek/create_plot_using_ggplot2_course)
+- [Doing open science collaboratively course](https://github.com/richelbilderbeek/doing_open_science_collaboratively_course)
+- [Grundkurs i Blender](https://github.com/richelbilderbeek/grundkurs_i_blender)
+- [Lödningskurs](https://github.com/richelbilderbeek/loedningskurs)
+- [Matlagningkurs](https://github.com/richelbilderbeek/matlagningkurs)
+- [NAISS Swestore course](https://github.com/richelbilderbeek/naiss_swestore_course)
+- [OpenSCAD kurs](https://github.com/uppsala-makerspace/openscad_kurs)
+- [Print on a T-shirt workshop](https://github.com/richelbilderbeek/print_on_t_shirt_workshop)
+- [Uppsala Makerspace laser cutter guide](https://github.com/uppsala-makerspace/laser_cutter_guide)
+- [Vevor vinyl cutter to T-shirt manual](https://github.com/richelbilderbeek/vevor_vinyl_cutter_to_t_shirt_manual)
+- [3D printing workshop](https://github.com/richelbilderbeek/3d_printing_workshop)
+- [3D-skrivningskurs](https://github.com/richelbilderbeek/3d_skrivningskurs)
+
+## Course material
+
+- [Bevy TDD book](https://github.com/richelbilderbeek/bevy_tdd_book)
+- [Teaching patterns](https://github.com/richelbilderbeek/teaching_patterns)
+
 ## Other teaching-related activities
 
 - I am one of the organizer of the
@@ -48,7 +72,7 @@ Who      | When       | Report
 Felix    | 2024-04-17 | [Report](https://github.com/richelbilderbeek/prao_felix_20240417)
 Emil     | 2024-06-03 | [Report](https://github.com/richelbilderbeek/prao_emil_20240603)
 Frans    | 2024-11-14 | [Report](https://github.com/richelbilderbeek/prao_frans_20241114)
-Jonathan | 2024-11-26 | [Report](https://github.com/richelbilderbeek/prao_jonatan_20241126)
+Jonatan  | 2024-11-26 | [Report](https://github.com/richelbilderbeek/prao_jonatan_20241126)
 Noah     | 2025-04-09 | [Report](https://github.com/richelbilderbeek/prao_noah_20250409)
 Johannes | 2025-11-07 | [Report](https://github.com/richelbilderbeek/prao_johannes_20251107)
 Signe    | 2025-11-07 | [Report](https://github.com/richelbilderbeek/prao_signe_20251107)
@@ -58,8 +82,8 @@ Roza     | 2025-11-26 | [Report](https://github.com/richelbilderbeek/prao_roza_2
 Emil     | 2026-03-20 | [Report](https://github.com/richelbilderbeek/prao_emil_20260320)
 Julian   | 2026-03-20 | [Report](https://github.com/richelbilderbeek/prao_julian_20260320)
 Wilmer   | 2026-04-13 | [Report](https://github.com/richelbilderbeek/prao_wilmer_20260413)
-Ada      | 2026-11-09 | [Report](https://github.com/richelbilderbeek/prao_ada_20261106)
-Melker   | 2026-11-16 | [Report](https://github.com/richelbilderbeek/prao_melker_20261109)
+Ada      | 2026-11-06 | [Report](https://github.com/richelbilderbeek/prao_ada_20261106)
+Melker   | 2026-11-09 | [Report](https://github.com/richelbilderbeek/prao_melker_20261109)
 
 ## Conferences I visited
 
