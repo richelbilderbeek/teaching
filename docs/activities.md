@@ -65,6 +65,17 @@ Language|Course homepage                                                        
 - I am one of the organizer of the
   [female-only programming workshops](https://richelbilderbeek.github.io/female_only_programming_workshops/)
   in Uppsala
+- I am part of the
+  [SciLifeLab peer observation of teaching group](https://github.com/SciLifeLab/peer_observation_of_teaching_group)
+- [Training steering group discussion on peer observation, 2026-08-17](https://github.com/richelbilderbeek/training_steering_group_discussion_20260817_peer_observation)
+- I contribute to the
+  [ELIXIR FAIR training handbook](https://github.com/richelbilderbeek/ELIXIR-TrP-FAIR-training-handbook)
+- [Notes from a data management course I attended, 2026-03-17](https://github.com/richelbilderbeek/notes_data_management_course_20260317)
+- Presentations:
+    - [Open science, 2024-05-17](https://github.com/richelbilderbeek/open_science_presentation_20240517)
+    - [Open science, 2024-11-08](https://github.com/richelbilderbeek/open_science_presentation_20241108)
+    - [NBIS retreat, 2025-03-13](https://github.com/richelbilderbeek/nbis_retreat_presentation_20250313)
+    - [Career, 2026-12-01](https://github.com/richelbilderbeek/presentation_20261201_career)
 - I supervise interns from the gymnasium for a so-called PRAO:
 
 Who      | When       | Report
@@ -90,6 +101,7 @@ Melker   | 2026-11-09 | [Report](https://github.com/richelbilderbeek/prao_melker
 When       | Title
 -----------|----------------------------------------------------------------------------------------------------------------
 2023-10-19 | [Konferensen i universitetspedagogisk utveckling](20231019_konferensen_i_universitetspedagogisk_utveckling.pdf)
+2025-11-13 | [Poster at teaching conference](https://github.com/richelbilderbeek/poster_teaching_conference_20251113)
 
 ## Courses I taught
 
