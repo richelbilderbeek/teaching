@@ -90,6 +90,14 @@ Energetic         |Enthusiastic, sometimes talks too fast
 
         [Email contact with course coordinator](https://richelbilderbeek.github.io/create_plot_using_ggplot2_course/reflections/20261013/#contact-with-course-coordinator)
 
+    !!! quote "An NBIS colleague forwarding a compliment"
+
+        > Hi Richèl! I just wanted to tell you that in one of my projects,
+        > the researcher I’m working with took a couple of NAISS courses
+        > that apparently you were teaching, and she said many compliments
+        > about you and your teaching :blush: She’s a lab-trained scientist,
+        > did not know much about hpc/coding before.
+
     !!! quote "Some positive quotes"
 
         > Use Richèl's teaching style for all topics. 
