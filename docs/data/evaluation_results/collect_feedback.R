@@ -82,6 +82,31 @@ correct_names <- function(texts) {
   texts
 }
 
+# Names of HPC clusters. A line with only these names is not feedback,
+# e.g. an answer to 'Which cluster did you use?'
+hpc_cluster_names <- c(
+  "alvis", "arrhenius", "berzelius", "bianca", "cosmos", "dardel",
+  "kebnekaise", "leonardo", "lumi", "maja", "miarka", "pelle", "rackham",
+  "sigma", "snowy", "tetralith", "vera"
+)
+
+#' Is a line ignored, as it is not the feedback of a learner?
+#'
+#' These are ignored:
+#'  - statistics, e.g.
+#'    'Mean: 4.5 | Standard Deviation: 0.7 | Coefficient of Variation: 14.5%'
+#'  - only names of HPC clusters, e.g. 'Pelle' or 'Arrhenius'
+is_ignored_line <- function(text) {
+  is_statistics <- grepl("\\bMean:", text) &
+    grepl("\\bStandard Deviation:", text)
+  words <- strsplit(tolower(text), "[^[:alnum:]]+")
+  is_cluster_names <- vapply(words, function(w) {
+    w <- w[w != "" & !w %in% c("and", "or")]
+    length(w) > 0 && all(w %in% hpc_cluster_names)
+  }, TRUE)
+  is_statistics | is_cluster_names
+}
+
 # .txt files that are not the feedback of learners
 non_feedback_txt_filenames <- c(
   "stats.txt", "success_score.txt", "observation.txt", "email.txt",
@@ -407,7 +432,7 @@ collect_txt_feedback <- function(page, blocks) {
       next
     }
     lines <- trimws(strsplit(text, "\r?\n")[[1]])
-    lines <- lines[lines != "" & lines != "NA"]
+    lines <- lines[lines != "" & lines != "NA" & !is_ignored_line(lines)]
     message("  ", basename(link), ": ", length(lines), " learners")
     if (length(lines) == 0) next
     results[[length(results) + 1]] <- data.frame(
@@ -457,7 +482,8 @@ collect_inline_feedback <- function(page, blocks) {
   below_heading <- !is.na(blocks$heading_level) & blocks$heading_level >= 2 &
     !is_non_feedback_heading(ifelse(is.na(blocks$heading), "", blocks$heading))
   is_feedback <- blocks$type == "bullet" & below_heading &
-    !blocks$is_link_only & !is_not_feedback(blocks$text)
+    !blocks$is_link_only & !is_not_feedback(blocks$text) &
+    !is_ignored_line(blocks$text)
   feedback <- blocks[is_feedback, ]
   if (nrow(feedback) > 0) {
     message("  inline: ", nrow(feedback), " learners")
