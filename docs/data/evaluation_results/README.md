@@ -1,5 +1,9 @@
 # Evaluation results
 
+- [R script to collect feedback results](collect_feedback.R)
+- [The collected feedback (as a .csv table)](feedback.csv)
+- [The collected feedback (as a Markdown table)](feedback.md)
+
 ## Summary
 
 I asked Google Gemini to go through all the evaluation results then summarize.
