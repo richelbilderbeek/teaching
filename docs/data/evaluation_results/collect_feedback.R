@@ -20,7 +20,9 @@
 #     - try the live web page first
 #     - if that fails for hpc.pages.naiss.se, use the Markdown source in
 #       the local clone of the GitLab repository in ~/GitLabs/[repo_name]
-#       (set the environment variable GITLABS_FOLDER to use another folder)
+#       (set the environment variable GITLABS_FOLDER to use another folder).
+#       Set the environment variable USE_LOCAL_GITLABS to 'true' to
+#       always use the local clones for hpc.pages.naiss.se
 #     - if that fails for [owner].github.io or github.com,
 #       use the Markdown source on GitHub
 #  2. If the page links to .txt files with feedback,
@@ -31,6 +33,9 @@
 #  4. Else, if there is text below headings,
 #     create one 'Only inline feedback found' row
 #  5. Else, create one 'No feedback found' row
+#
+# Courses without an evaluation get one 'No feedback found' row.
+# Misspelled names in the feedback are corrected, see 'name_corrections'
 #
 # Usage:
 #
@@ -51,8 +56,24 @@ overview_url <- paste0(
   "main/docs/teaching_overview.md"
 )
 gitlabs_folder <- Sys.getenv("GITLABS_FOLDER", unset = "~/GitLabs")
+use_local_gitlabs <- tolower(Sys.getenv("USE_LOCAL_GITLABS")) == "true"
 no_feedback_text <- "No feedback found"
 inline_feedback_text <- "Only inline feedback found"
+
+# Corrections of misspelled names: a regular expression (Perl syntax)
+# with the correct spelling. A trailing 's' (e.g. 'Richels') is kept
+name_corrections <- c(
+  "\\b[Rr]i(?:ch|cg)(?:ae|e|é|è|<U\\+00E[89]>)ll?(?=s?\\b)" = "Richèl",
+  "\\bBjorn(?=s?\\b)" = "Björn"
+)
+
+#' Correct the misspelled names in texts
+correct_names <- function(texts) {
+  for (regex in names(name_corrections)) {
+    texts <- gsub(regex, name_corrections[[regex]], texts, perl = TRUE)
+  }
+  texts
+}
 
 # .txt files that are not the feedback of learners
 non_feedback_txt_filenames <- c(
@@ -211,23 +232,10 @@ get_md_source_candidates <- function(url) {
   character(0)
 }
 
-#' Get an evaluation page
+#' Get the Markdown source of an evaluation page
 #'
-#' @return NULL if the page cannot be found, else a list with
-#'  - format: 'html' or 'md'
-#'  - text: the content of the page
-#'  - source_base: base URL or folder to read linked files from
-#'  - public_base: base URL to show to the user
-get_page <- function(url) {
-  if (!grepl("^https://github\\.com/", url)) {
-    html <- get_url_text(with_slash(url))
-    if (!is.null(html)) {
-      return(list(
-        format = "html", text = html,
-        source_base = with_slash(url), public_base = with_slash(url)
-      ))
-    }
-  }
+#' @return NULL if the source cannot be found, else a page, see 'get_page'
+get_md_page <- function(url) {
   for (candidate in get_md_source_candidates(url)) {
     md <- get_text(candidate)
     if (is.null(md)) next
@@ -252,6 +260,28 @@ get_page <- function(url) {
     ))
   }
   NULL
+}
+
+#' Get an evaluation page
+#'
+#' @return NULL if the page cannot be found, else a list with
+#'  - format: 'html' or 'md'
+#'  - text: the content of the page
+#'  - source_base: base URL or folder to read linked files from
+#'  - public_base: base URL to show to the user
+get_page <- function(url) {
+  is_github <- grepl("^https://github\\.com/", url)
+  is_naiss <- grepl("^https://hpc\\.pages\\.naiss\\.se/", url)
+  if (!is_github && !(is_naiss && use_local_gitlabs)) {
+    html <- get_url_text(with_slash(url))
+    if (!is.null(html)) {
+      return(list(
+        format = "html", text = html,
+        source_base = with_slash(url), public_base = with_slash(url)
+      ))
+    }
+  }
+  get_md_page(url)
 }
 
 #' Convert a page to blocks of text in order of appearance
@@ -492,6 +522,7 @@ main <- function() {
     )
   }
   table <- do.call(rbind, results)
+  table$feedback <- correct_names(table$feedback)
   write.csv(table, output_filename, row.names = FALSE, fileEncoding = "UTF-8")
   message("Wrote ", nrow(table), " rows to ", output_filename)
 }

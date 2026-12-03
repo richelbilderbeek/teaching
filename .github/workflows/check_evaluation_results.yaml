@@ -38,8 +38,7 @@ jobs:
             any::xml2
 
       # Clone the repositories of the hpc.pages.naiss.se websites to
-      # ~/GitLabs, so that collect_feedback.R can use these if the
-      # websites cannot be reached
+      # ~/GitLabs, so that collect_feedback.R analyses these
       - name: Clone NAISS GitLab repositories
         run: |
           mkdir -p ~/GitLabs
@@ -54,7 +53,10 @@ jobs:
           done < repos.txt
           ls ~/GitLabs
 
+      # Use the local clones for hpc.pages.naiss.se
       - name: Collect feedback
+        env:
+          USE_LOCAL_GITLABS: "true"
         run: >
           Rscript docs/data/evaluation_results/collect_feedback.R
           feedback.csv
