@@ -35,6 +35,7 @@
 #  5. Else, create one 'No feedback found' row
 #
 # Courses without an evaluation get one 'No feedback found' row.
+# Courses in 'ignored_courses_regex' are left out.
 # Misspelled names in the feedback are corrected, see 'name_corrections'
 #
 # Usage:
@@ -58,6 +59,9 @@ overview_url <- paste0(
 gitlabs_folder <- Sys.getenv("GITLABS_FOLDER", unset = "~/GitLabs")
 use_local_gitlabs <- tolower(Sys.getenv("USE_LOCAL_GITLABS")) == "true"
 no_feedback_text <- "No feedback found"
+
+# Courses to ignore: a regular expression on the course name
+ignored_courses_regex <- "^(Lördagskurserna|tresinformal)$"
 inline_feedback_text <- "Only inline feedback found"
 
 # Corrections of misspelled names: a regular expression (Perl syntax)
@@ -544,6 +548,9 @@ collect_feedback <- function(url) {
 
 main <- function() {
   overview <- read_overview(overview_url)
+  is_ignored <- grepl(ignored_courses_regex, overview$course_name)
+  message("Ignoring ", sum(is_ignored), " courses")
+  overview <- overview[!is_ignored, ]
   results <- list()
   for (i in seq_len(nrow(overview))) {
     row <- overview[i, ]
