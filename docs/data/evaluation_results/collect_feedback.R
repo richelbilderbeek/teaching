@@ -63,6 +63,11 @@ inline_feedback_text <- "Only inline feedback found"
 # Corrections of misspelled names: a regular expression (Perl syntax)
 # with the correct spelling. A trailing 's' (e.g. 'Richels') is kept
 name_corrections <- c(
+  # A name with its pronunciation, e.g. "Richel 'Rea-shell'", becomes "Richèl"
+  "\\bRi(?:ch|cg)(?:ae|e|é|è)ll? '(?i:(?:rea|ri|re)-?(?:shell|kjell))'" =
+    "Richèl",
+  # Pronunciations, e.g. 'Rea-shell' or 'Ri-kjell'
+  "(?i)\\b(?:rea|ri|re)-(?:shell|kjell)(?=s?\\b)" = "Richèl",
   "\\b[Rr]i(?:ch|cg)(?:ae|e|é|è|<U\\+00E[89]>)ll?(?=s?\\b)" = "Richèl",
   "\\bBjorn(?=s?\\b)" = "Björn",
   "\\bMaike(?=s?\\b)" = "Meike",
