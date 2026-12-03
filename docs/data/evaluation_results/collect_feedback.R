@@ -64,7 +64,9 @@ inline_feedback_text <- "Only inline feedback found"
 # with the correct spelling. A trailing 's' (e.g. 'Richels') is kept
 name_corrections <- c(
   "\\b[Rr]i(?:ch|cg)(?:ae|e|é|è|<U\\+00E[89]>)ll?(?=s?\\b)" = "Richèl",
-  "\\bBjorn(?=s?\\b)" = "Björn"
+  "\\bBjorn(?=s?\\b)" = "Björn",
+  "\\bMaike(?=s?\\b)" = "Meike",
+  "\\bJonnson(?=s?\\b)" = "Jonsson"
 )
 
 #' Correct the misspelled names in texts
