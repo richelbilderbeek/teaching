@@ -84,7 +84,8 @@ correct_names <- function(texts) {
 
 # .txt files that are not the feedback of learners
 non_feedback_txt_filenames <- c(
-  "stats.txt", "success_score.txt", "observation.txt", "email.txt"
+  "stats.txt", "success_score.txt", "observation.txt", "email.txt",
+  "meeting_saved_new_chat.txt"
 )
 
 args <- commandArgs(trailingOnly = TRUE)
