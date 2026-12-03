@@ -99,16 +99,36 @@ hpc_cluster_names <- c(
 #' These are ignored:
 #'  - statistics, e.g.
 #'    'Mean: 4.5 | Standard Deviation: 0.7 | Coefficient of Variation: 14.5%'
+#'    or 'Min: 2.0 | Lower Quartile: 4.0 | Median: 4.5 | ...'
 #'  - only names of HPC clusters, e.g. 'Pelle' or 'Arrhenius'
+#'  - only a number or a dash, e.g. '0.733333333333333' or '-'
+#'  - number of answers, e.g. '5 answers' or '1 response'
+#'  - counts of survey answers, e.g. 'Agree completely 2' or 'Adequate 3'
+#'  - numbered section titles of reports, e.g. '7.4. Average Number'
 is_ignored_line <- function(text) {
-  is_statistics <- grepl("\\bMean:", text) &
+  is_mean_statistics <- grepl("\\bMean:", text) &
     grepl("\\bStandard Deviation:", text)
+  is_median_statistics <- grepl("\\bMedian:", text) &
+    grepl("\\bQuartile:", text)
+  is_statistics <- is_mean_statistics | is_median_statistics
+  is_number <- grepl("^[-0-9.,/ %+]*$", text)
+  is_n_answers <- grepl(
+    "^[0-9]+ (answers?|responses?)$", text, ignore.case = TRUE
+  )
+  likert_regex <- paste0(
+    "^(strongly |completely )?",
+    "(agree|disagree|neutral|adequate|inadequate|no strong feelings)",
+    "( completely| strongly)? [0-9]+$"
+  )
+  is_survey_count <- grepl(likert_regex, text, ignore.case = TRUE)
+  is_section_title <- grepl("^[0-9]+(\\.[0-9]+)+\\.? ", text)
   words <- strsplit(tolower(text), "[^[:alnum:]]+")
   is_cluster_names <- vapply(words, function(w) {
     w <- w[w != "" & !w %in% c("and", "or")]
     length(w) > 0 && all(w %in% hpc_cluster_names)
   }, TRUE)
-  is_statistics | is_cluster_names
+  is_statistics | is_cluster_names | is_number | is_n_answers |
+    is_survey_count | is_section_title
 }
 
 # .txt files that are not the feedback of learners
