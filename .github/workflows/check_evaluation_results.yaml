@@ -37,10 +37,30 @@ jobs:
             any::httr
             any::xml2
 
+      # Clone the repositories of the hpc.pages.naiss.se websites to
+      # ~/GitLabs, so that collect_feedback.R can use these if the
+      # websites cannot be reached
+      - name: Clone NAISS GitLab repositories
+        run: |
+          mkdir -p ~/GitLabs
+          api_url="https://gitlab.naiss.se/api/v4/groups/hpc%2Ftraining/projects"
+          curl --fail --silent --show-error \
+            "${api_url}?per_page=100&include_subgroups=true" \
+            | jq --raw-output '.[] | "\(.path) \(.http_url_to_repo)"' \
+            > repos.txt
+          while read -r name url; do
+            git clone --quiet --depth 1 "${url}" ~/GitLabs/"${name}" \
+              || echo "::warning::Cannot clone ${url}"
+          done < repos.txt
+          ls ~/GitLabs
+
       - name: Collect feedback
         run: >
           Rscript docs/data/evaluation_results/collect_feedback.R
           feedback.csv
+
+      - name: Show feedback
+        run: cat feedback.csv
 
       - uses: actions/upload-artifact@v4
         with:

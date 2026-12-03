@@ -113,7 +113,8 @@ with_slash <- function(url) {
   if (grepl("/$", url)) url else paste0(url, "/")
 }
 
-#' Read the teaching overview table: one row per evaluation URL
+#' Read the teaching overview table: one row per course and date.
+#' The URL of the evaluation is NA if there is none
 read_overview <- function(url) {
   lines <- strsplit(get_url_text(url), "\n")[[1]]
   # Table rows start with a date
@@ -128,8 +129,8 @@ read_overview <- function(url) {
   data.frame(
     course_name = strip_md_links(vapply(cells, `[`, "", 3)),
     course_date = trimws(vapply(cells, `[`, "", 1)),
-    url = urls
-  )[has_link, ]
+    url = ifelse(has_link, urls, NA_character_)
+  )
 }
 
 #' Find the local clone of the GitLab repository of a hpc.pages.naiss.se site
@@ -443,10 +444,18 @@ collect_inline_feedback <- function(page, blocks) {
 }
 
 #' Collect the feedback of one evaluation
+#'
+#' @param url the URL of the evaluation, NA if there is none
 collect_feedback <- function(url) {
   no_feedback <- data.frame(
-    url = url, feedback_type = "any feedback", feedback = no_feedback_text
+    url = ifelse(is.na(url), "", url),
+    feedback_type = "any feedback",
+    feedback = no_feedback_text
   )
+  if (is.na(url)) {
+    message("  no evaluation")
+    return(no_feedback)
+  }
   if (grepl("\\.(csv|xlsx|pdf)$", url, ignore.case = TRUE)) {
     message("  evaluation is a .", tools::file_ext(url), " file")
     return(no_feedback)
