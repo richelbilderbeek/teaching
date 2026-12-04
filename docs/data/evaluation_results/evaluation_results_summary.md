@@ -4,128 +4,99 @@ Summary of the [feedback of learners](feedback.md) per teacher, written by the L
 Only the 75 pieces of feedback that mention a teacher by name are used.
 As this is written by an LLM, it may contain mistakes.
 
-## Richèl
+## Richèl Bilderbeek
+
 ### What learners appreciate
-* Great teaching style, pace, and ability to make concepts clear (mentioned 8 times)
-* Engaging, enthusiastic, energetic, and brings a good vibe with a nice sense of humor (mentioned 7 times)
-* Very nice, friendly, patient, humble, and supportive teacher who creates an interactive, open, and safe environment where learners feel at ease asking questions (mentioned 7 times)
-* Attention to detail, such as name pronunciation and tool usage (mentioned 2 times)
-* Helpful practical demos, pair programming, and coding sessions (mentioned 2 times)
-* Provides useful books or learning materials (mentioned 2 times)
-* Personal attention and great use of questions to keep learners engaged (mentioned 2 times)
-* Good at dealing gently with wrong answers
-* Clear explanations using short implementation videos
-* Makes the course structured with a clear schedule and exercises
+- Has a great pace and teaching style (mentioned 3 times)
+- Very friendly, enthusiastic, and creates an engaging, lively, and fun atmosphere (mentioned 7 times)
+- Clear explanations and instructions (mentioned 4 times)
+- Patient, humble, and supportive (mentioned 2 times)
+- Great use of tools, details, and interactive questions (mentioned 4 times)
+- Excellent practical demos and pair programming sessions (mentioned 2 times)
+- Provides helpful resources like a Python textbook and Q&A documents (mentioned 2 times)
+- Gentle and respectful when dealing with wrong answers and keeping students on track (mentioned 3 times)
+- Personal attention and a nice sense of humor (mentioned 3 times)
+- Keeps the course interactive while allowing individual pacing (mentioned 2 times)
+- Excellent podcast and engaging personality
 
 ### What could be improved
-* Some learners found the pace a bit fast, felt limited time for exercises, or felt left behind if new to R (mentioned 3 times)
-* Some felt there was too much content or that the course was too short for the amount of material
-* One learner felt his energy could be a bit too much
-* One beginner felt he was not the right teacher for total beginners in R without prior tips/intro
-* One learner preferred more theory and read-and-demo material over the current style
-* One learner suggested offering more in-depth explanations in breakout rooms for advanced participants
-
-## Björn
-### What learners appreciate
-* Very knowledgeable, patient, and experienced (mentioned 4 times)
-* Clear explanations of concepts, particularly file transfers (mentioned 3 times)
-* Supportive and helpful during interactive learning sessions (mentioned 2 times)
-
-### What could be improved
-* One learner found it difficult to follow the class when he was teaching and felt lost
-* One learner noted he can come across as a bit too calm or hesitant
-* One learner requested more time for his afternoon sessions
+- Sometimes exercises have limited time for absolute beginners in R, or lack a basic introduction and tips to get started (mentioned 2 times)
+- Some learners found the teaching style not suited for their preference, noting too much energy or preferring more theory and read material (mentioned 3 times)
 
 ## Meike
+
 ### What learners appreciate
-* Amazing, informative, and well-structured lectures and tutorials (mentioned 6 times)
-* Highly engaged, motivating, supportive, and punctual (mentioned 4 times)
-* Great balance of theoretical input and practical exercises, utilizing methodological diversity (mentioned 2 times)
-* Flexible and open to discussing multiple vector illustration programs (mentioned 2 times)
-* Provides clear notion pages and self-study documents
+- Super informative, well-thought-out, and useful lectures and tutorials (mentioned 4 times)
+- Great methodological diversity, structure, and engagement (mentioned 2 times)
+- Flexible, open to discussion, and understanding of everyone's needs (mentioned 3 times)
+- Encouraging, provides iterative feedback, and creates a supportive learning environment (mentioned 2 times)
+- Highly knowledgeable, motivated, and punctual (mentioned 2 times)
+- Clear Notion page and great balance of theory and practical exercises
+
+## Björn
+
+### What learners appreciate
+- Very knowledgeable, patient, and clear in explanations (mentioned 5 times)
+- Enthusiastic teacher (mentioned 2 times)
+- Helpful during interactive learning sessions and small rooms (mentioned 2 times)
+
+### What could be improved
+- Can come across as a bit too calm or hesitant (mentioned 1 time)
+- Some learners found it hard to follow when teaching (mentioned 1 time)
 
 ## Lars
+
 ### What learners appreciate
-* Provides direct and helpful supervision on workflows like committing and syncing in VS code
+- Direct supervision on how to commit and sync in VS code
+- Thoughtful approach to keeping exercises simple for workflow goals
 
 ### What could be improved
-* Rushed through the last parts of his lectures
-
-## Birgitte
-### What learners appreciate
-* (No points mentioned)
-
-### What could be improved
-* Teaches 'on the go' or 'type along', which can be confusing for beginners trying to concentrate and keep up (mentioned 2 times)
-* Goes a bit fast on topics and definitions
+- Rushed through the last parts of the lectures (mentioned 1 time)
 
 ## Martin Jonsson
+
 ### What learners appreciate
-* Accessible presentation about R (mentioned 2 times)
+- Accessible presentation about R
 
 ### What could be improved
-* Fluency, structure, and clarity of examples could be improved
-* Exercises were felt to be a bit out of place and hard to follow
+- Fluency, structure, and clarity of examples could be improved (mentioned 1 time)
+- Exercises felt a bit out of place and hard to follow (mentioned 1 time)
 
 ## Pavlin
+
 ### What learners appreciate
-* Supportive during interactive workshop introductions (mentioned 2 times)
+- Provided a nice introduction and interactive sessions (mentioned 2 times)
+
+## Birgitte
+
+### What learners appreciate
+- Teaches 'on the go' / 'type along'
 
 ### What could be improved
-* One learner requested more time for his afternoon sessions
-
-## Stefan
-### What learners appreciate
-* Helpful during test-driven development and pair programming sessions
-
-### What could be improved
-* (No points mentioned)
+- Can be a bit confusing for beginners who need to concentrate while keeping up with exercises (mentioned 1 time)
+- Goes a bit fast on topics, especially definitions (mentioned 1 time)
 
 ## Jayant
+
 ### What learners appreciate
-* Helpful in explaining things along the course material
-
-### What could be improved
-* (No points mentioned)
-
-## Sahar
-### What learners appreciate
-* Explained nifty tools in the command line
-
-### What could be improved
-* (No points mentioned)
-
-## Pedro
-### What learners appreciate
-* (No points mentioned)
-
-### What could be improved
-* (No points mentioned)
+- Helpful in explaining things along the course material
 
 ## Lonni Bresancon
-### What learners appreciate
-* (No points mentioned)
 
 ### What could be improved
-* One learner felt their talk was not relevant to the learning objectives and could have been skipped or marked optional
+- Talk was not relevant to the learning objectives and could have been skipped or marked as optional (mentioned 1 time)
 
-## Latz
+## Pedro
+
 ### What learners appreciate
-* (No points mentioned)
+- Led helpful sessions
 
-### What could be improved
-* (No points mentioned)
+## Sahar
 
-## Bresancon
 ### What learners appreciate
-* (No points mentioned)
+- Explained nifty tools in the command line
 
-### What could be improved
-* (No points mentioned)
+## Stefan
 
-## Jonsson
 ### What learners appreciate
-* (No points mentioned)
-
-### What could be improved
-* (No points mentioned)
+- Helpful TDD and pair programming sessions with shared knowledge
