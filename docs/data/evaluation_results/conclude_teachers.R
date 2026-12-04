@@ -53,7 +53,8 @@ full_names <- c(
   "P" = "Pavlin Mitev", "Pavlin" = "Pavlin Mitev",
   "L" = "Lars Eklund", "LE" = "Lars Eklund", "Lars" = "Lars Eklund",
   "J" = "Jayant Yadav", "Jayant" = "Jayant Yadav",
-  "M" = "Marcus Lundberg", "Marcus" = "Marcus Lundberg",
+  "M" = "Marcus Lundberg", "ML" = "Marcus Lundberg",
+  "Marcus" = "Marcus Lundberg",
   "D" = "Diana Iusan", "Diana" = "Diana Iusan",
   "Birgitte" = "Birgitte Brydsö",
   "Pedro" = "Pedro Ojeda", "Rebecca" = "Rebecca Pitts",
@@ -65,7 +66,7 @@ full_names <- c(
 
 # Values in a teacher column that are not teachers
 not_teachers <- c(
-  "", ".", "-", "?", "All", "all", "TBD", "In parallel", "Several", "BR", "ML"
+  "", ".", "-", "?", "All", "all", "TBD", "In parallel", "Several", "BR"
 )
 
 #' Run git in a repository and return its output
