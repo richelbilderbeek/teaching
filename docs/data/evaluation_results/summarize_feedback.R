@@ -9,10 +9,10 @@
 #
 # How it works:
 #
-#  1. The feedback is split into chunks, each chunk is summarized per teacher
-#  2. These summaries are merged into one summary per teacher
-#
-# Teachers are determined from the names in the feedback.
+#  1. Only the feedback that mentions a teacher by name is used,
+#     see 'teacher_names'
+#  2. The feedback is split into chunks, each chunk is summarized per teacher
+#  3. These summaries are merged into one summary per teacher
 #
 # Usage:
 #
@@ -38,16 +38,39 @@ md_filename <- if (length(args) >= 2) {
 
 gemini_model <- Sys.getenv("GEMINI_MODEL", unset = "gemini-3.5-flash-lite")
 
+# Names of teachers, as first names and surnames.
+# Only feedback that mentions one of these names is summarized
+teacher_names <- c(
+  "Richèl", "Bilderbeek",
+  "Birgitte",
+  "Björn",
+  "Jayant",
+  "Lars",
+  "Lonni", "Bresancon",
+  "Martin", "Jonsson",
+  "Meike", "Latz",
+  "Pavlin",
+  "Pedro",
+  "Sahar",
+  "Stefan"
+)
+
+#' Does a text mention a teacher by name?
+mentions_teacher <- function(texts) {
+  regex <- paste0("\\b(", paste(teacher_names, collapse = "|"), ")\\b")
+  grepl(regex, texts, perl = TRUE)
+}
+
 # Maximum number of characters of feedback per request
 max_chunk_size <- 60000
 
 context <- paste(
   "You analyse course evaluations of the teacher Richèl Bilderbeek.",
   "Richèl taught all these courses, sometimes together with other teachers.",
-  "Each line is the feedback of one learner, as",
+  "Each line is the feedback of one learner that mentions",
+  "one or more teachers by name, as",
   "'[course name, course date, feedback type] feedback'.",
-  "Feedback that names no teacher is about the course in general,",
-  "which reflects on Richèl as he taught all courses.",
+  "Only summarize what the feedback says about the named teachers.",
   "Use the spelling 'Richèl' for Richèl Bilderbeek."
 )
 
@@ -96,9 +119,12 @@ if (Sys.getenv("GEMINI_API_KEY") == "") {
 }
 
 feedback <- read.csv(csv_filename, encoding = "UTF-8")
-feedback <- feedback[
-  !feedback$feedback %in% c("No feedback found", "Only inline feedback found"),
-]
+n_feedback <- nrow(feedback)
+feedback <- feedback[mentions_teacher(feedback$feedback), ]
+message(
+  "Using ", nrow(feedback), " of ", n_feedback,
+  " lines of feedback that mention a teacher by name"
+)
 lines <- paste0(
   "[", feedback$course_name, ", ", feedback$course_date, ", ",
   feedback$feedback_type, "] ", feedback$feedback
@@ -117,8 +143,6 @@ for (i in seq_along(chunks)) {
     "Below is part of the feedback.",
     "For each teacher named in it, list what learners appreciated and",
     "what could be improved, with the course names and dates.",
-    "Do the same for the feedback that names no teacher, under the heading",
-    "'Courses in general'.",
     "Be concrete and keep it short.",
     "\n\nFeedback:\n\n",
     paste(chunks[[i]], collapse = "\n")
@@ -132,7 +156,7 @@ prompt <- paste(
   "Below are summaries of parts of all the feedback.",
   "Merge these into one summary in Markdown.",
   "Start with a level 2 heading per teacher, with Richèl first,",
-  "then a level 2 heading 'Courses in general'.",
+  "using the full name if known.",
   "Below each heading, write the sections",
   "'What learners appreciate' and 'What could be improved',",
   "as bulleted lists, with the most common points first.",
@@ -151,7 +175,10 @@ lines <- c(
     "written by the LLM `", gemini_model, "` on ", Sys.Date(), " ",
     "by [`summarize_feedback.R`](summarize_feedback.R)."
   ),
-  "Teachers are determined from the names in the feedback.",
+  paste0(
+    "Only the ", nrow(feedback), " pieces of feedback ",
+    "that mention a teacher by name are used."
+  ),
   "As this is written by an LLM, it may contain mistakes.",
   "",
   trimws(summary)
