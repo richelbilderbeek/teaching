@@ -135,37 +135,59 @@ message(
   length(chunks), " chunks, using ", gemini_model
 )
 
-chunk_summaries <- character(0)
-for (i in seq_along(chunks)) {
-  message("Summarizing chunk ", i, " of ", length(chunks))
-  prompt <- paste(
-    context,
-    "Below is part of the feedback.",
-    "For each teacher named in it, list what learners appreciated and",
-    "what could be improved, with the course names and dates.",
-    "Be concrete and keep it short.",
-    "\n\nFeedback:\n\n",
-    paste(chunks[[i]], collapse = "\n")
-  )
-  chunk_summaries[i] <- ask_gemini(prompt)
-}
+# The teachers mentioned, e.g. 'Richèl, Björn', to make sure
+# each gets a section
+mentioned_names <- teacher_names[vapply(teacher_names, function(name) {
+  any(grepl(paste0("\\b", name, "\\b"), feedback$feedback, perl = TRUE))
+}, TRUE)]
+message("Teachers mentioned: ", paste(mentioned_names, collapse = ", "))
 
-message("Merging the summaries")
-prompt <- paste(
-  context,
-  "Below are summaries of parts of all the feedback.",
-  "Merge these into one summary in Markdown.",
-  "Start with a level 2 heading per teacher, with Richèl first,",
-  "using the full name if known.",
+output_format <- paste(
+  "Write one summary in Markdown.",
+  "Write a level 2 heading for each of these teachers:",
+  paste(mentioned_names, collapse = ", "),
+  "(some of these are the surnames of the same teacher,",
+  "use one heading per teacher, using the full name if known).",
+  "Put Richèl first, then the other teachers",
+  "sorted by how often they are mentioned.",
+  "Do not skip any teacher, even if mentioned only once.",
   "Below each heading, write the sections",
   "'What learners appreciate' and 'What could be improved',",
   "as bulleted lists, with the most common points first.",
-  "Mention how often a point was made, if known.",
-  "Do not add a title, nor an introduction or conclusion.",
-  "\n\nSummaries:\n\n",
-  paste(chunk_summaries, collapse = "\n\n---\n\n")
+  "Leave out a section if there are no points for it.",
+  "Mention how often a point was made, if more than once.",
+  "Do not add a title, nor an introduction or conclusion."
 )
-summary <- ask_gemini(prompt)
+
+if (length(chunks) == 1) {
+  message("Summarizing the feedback")
+  summary <- ask_gemini(paste(
+    context, output_format,
+    "\n\nFeedback:\n\n", paste(chunks[[1]], collapse = "\n")
+  ))
+} else {
+  chunk_summaries <- character(0)
+  for (i in seq_along(chunks)) {
+    message("Summarizing chunk ", i, " of ", length(chunks))
+    chunk_summaries[i] <- ask_gemini(paste(
+      context,
+      "Below is part of the feedback.",
+      "For each teacher named in it, list what learners appreciated and",
+      "what could be improved, with how often each point was made.",
+      "Do not skip any teacher. Be concrete and keep it short.",
+      "\n\nFeedback:\n\n",
+      paste(chunks[[i]], collapse = "\n")
+    ))
+  }
+  message("Merging the summaries")
+  summary <- ask_gemini(paste(
+    context,
+    "Below are summaries of parts of all the feedback.",
+    "Merge these.", output_format,
+    "\n\nSummaries:\n\n",
+    paste(chunk_summaries, collapse = "\n\n---\n\n")
+  ))
+}
 
 lines <- c(
   "# Evaluation results summary",
