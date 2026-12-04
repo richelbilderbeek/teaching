@@ -19,7 +19,7 @@ matrix:
             - "pre"
             - "blockquote"
     sources:
-      - "**/*.md|!docs/data/evaluation_results/feedback.md"
+      - "**/*.md|!docs/data/evaluation_results/feedback.md|!docs/data/evaluation_results/evaluation_results_summary.md"
     default_encoding: utf-8
   - name: Quarto markdown
     dictionary:
@@ -41,5 +41,5 @@ matrix:
             - "pre"
             - "blockquote"
     sources:
-      - "**/*.md|!docs/data/evaluation_results/feedback.md"
+      - "**/*.md|!docs/data/evaluation_results/feedback.md|!docs/data/evaluation_results/evaluation_results_summary.md"
     default_encoding: utf-8
