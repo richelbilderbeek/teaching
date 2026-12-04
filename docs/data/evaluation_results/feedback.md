@@ -950,8 +950,6 @@ The raw data is in [`feedback.csv`](feedback.csv).
 | 2025-03-24 | R, MATLAB and Julia in HPC, R day | any feedback | Too long 1 | [Source](https://hpc.pages.naiss.se/training/R-matlab-julia-HPC/evaluations/20241024_r/#5-length-of-teaching-today-was) |
 | 2025-03-24 | R, MATLAB and Julia in HPC, R day | any feedback | Too superficial 1 | [Source](https://hpc.pages.naiss.se/training/R-matlab-julia-HPC/evaluations/20241024_r/#6-depth-of-content-was) |
 | 2025-03-24 | R, MATLAB and Julia in HPC, R day | any feedback | Too profound 0 | [Source](https://hpc.pages.naiss.se/training/R-matlab-julia-HPC/evaluations/20241024_r/#6-depth-of-content-was) |
-| 2025-03-24 | R, MATLAB and Julia in HPC, R day | pace | Too slow 0 | [Source](https://hpc.pages.naiss.se/training/R-matlab-julia-HPC/evaluations/20241024_r/#7-the-pace-of-teaching-was) |
-| 2025-03-24 | R, MATLAB and Julia in HPC, R day | pace | Too fast 2 | [Source](https://hpc.pages.naiss.se/training/R-matlab-julia-HPC/evaluations/20241024_r/#7-the-pace-of-teaching-was) |
 | 2025-03-24 | R, MATLAB and Julia in HPC, R day | any feedback | Too few 2 | [Source](https://hpc.pages.naiss.se/training/R-matlab-julia-HPC/evaluations/20241024_r/#9-hands-on-exercises-and-demonstrations-were) |
 | 2025-03-24 | R, MATLAB and Julia in HPC, R day | any feedback | Too many 0 | [Source](https://hpc.pages.naiss.se/training/R-matlab-julia-HPC/evaluations/20241024_r/#9-hands-on-exercises-and-demonstrations-were) |
 | 2025-03-24 | R, MATLAB and Julia in HPC, R day | any feedback | Yes 3 | [Source](https://hpc.pages.naiss.se/training/R-matlab-julia-HPC/evaluations/20241024_r/#13did-todays-course-meet-your-expectation) |

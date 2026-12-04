@@ -1,269 +1,245 @@
 # Evaluation results summary
 
-Summary of the [feedback of learners](feedback.md) per teacher, written by the LLM `gemini-3.5-flash-lite` on 2026-12-04 by [`summarize_feedback.R`](summarize_feedback.R).
-The teachers per course day are in [`teachers.csv`](teachers.csv). Feedback that names no teacher counts for all teachers of that day.
-As this is written by an LLM, it may contain mistakes.
+Summary of the [feedback of learners](feedback.md), written by [`summarize_feedback.R`](summarize_feedback.R) on 2026-12-04, using the LLM `gemini-3.5-flash-lite`. As this is written by an LLM, it may contain mistakes.
+
+Each comment is tied to the teachers it is about: the teachers it names, the teacher of a course day with only one teacher (see [`teachers.csv`](teachers.csv)), or, as determined by the LLM, the teachers of the sessions it is about (see [`sessions.csv`](sessions.csv)). 231 of 1365 comments could be tied to a teacher, the other comments are ignored.
+
+## Pace
+
+Answers on the pace of the course, sorted in categories by keywords.
+
+### Pace per year
+
+Year | Too fast | Good, but a bit fast | Good | Too slow | Other | Total
+---|---|---|---|---|---|---
+2026 | 7 | 7 | 46 | 2 | 4 | 66
+2025 | 12 | 5 | 24 | 1 | 2 | 44
+
+### Pace per course
+
+Course | Too fast | Good, but a bit fast | Good | Too slow | Other | Total
+---|---|---|---|---|---|---
+HPC Python Day 3 | 1 | 1 | 12 | 1 | 3 | 18
+R, MATLAB and Julia in HPC, R day | 2 | 1 | 10 | 0 | 0 | 13
+Command Line 102 | 1 | 0 | 5 | 1 | 0 | 7
+Command Line 201 | 2 | 1 | 4 | 0 | 0 | 7
+Connect and File Transfer | 0 | 0 | 10 | 0 | 1 | 11
+Command Line 201, day 2 | 7 | 8 | 20 | 0 | 0 | 35
+HPC Python Day 2 | 6 | 1 | 9 | 1 | 2 | 19
+
 
 ## Richèl Bilderbeek
 
-Based on 1367 pieces of feedback from 74 course days.
+Based on 205 comments from 39 course days: 52 naming Richèl Bilderbeek, 130 on course days Richèl Bilderbeek taught alone and 23 on sessions Richèl Bilderbeek taught.
 
+### Themes
+
+Number of comments that mention a theme, found by keywords:
+
+Theme | Comments
+------|---------
+Exercises | 37
+Course material | 34
+Clear explanations | 28
+Engaging teaching | 21
+Pace: too fast | 13
+Breakout rooms | 10
+Technical problems | 9
+Group work, pair programming | 6
+Pace: too slow | 1
+
+< третье место >
 ### What learners appreciate
-* **Interactive and engaging teaching style:** Learners praised Richèl for being enthusiastic, positive, energetic, friendly, cheerful, humorous, and putting participants at ease (mentioned 37 times).
-* **Hands-on exercises and practical structure:** Pair programming, type-alongs, breakout rooms, and practical exercises across the course days were widely valued (mentioned 57 times).
-* **Clarity of materials and explanations:** Richèl was appreciated for making concepts clear, providing helpful practical demos, and offering well-structured course materials, websites, and documentation (mentioned 27 times).
-* **Support and responsiveness:** Learners highlighted Richèl's personal attention, patience, helpful troubleshooting, and encouragement of questions and discussions (mentioned 29 times).
-* **Schedule and organization:** Richèl was appreciated for maintaining a clear schedule, discipline, and well-organized course days supported by multiple teachers (mentioned 24 times).
+
+- Richèl has an engaging, enthusiastic, and friendly teaching style that makes learning fun and creates a comfortable, interactive atmosphere. (HPC Python Day 3, 2026-11-18; Create a plot using `ggplot2`, 2026-10-13; HPC Python Day 1, 2026-03-03; Introduction to Python in HPC, 2025-03-04)
+- Richèl maintains a good pace during sessions and provides clear explanations. (HPC Python Day 3, 2026-11-18; R, MATLAB and Julia in HPC, R day, 2026-10-19; NAISS File Transfer 102, 2026-10-02; HPC Python Day 2, 2025-04-25)
+- Richèl pays great attention to detail, handles wrong answers gently, and encourages active participation. (HPC Python Day 3, 2026-11-18; HPC Python Day 1, 2026-03-03; Introduction to Python in HPC, 2025-01-18)
+- The practical demos, breakout rooms, and hands-on exercises provided by Richèl are very helpful. (Programming Formalisms, day 3, 2026-05-06; Command Line 201, day 2, 2025-06-03; HPC Python Day 1, 2025-04-24; Introduction to Python in HPC, 2025-03-04)
 
 ### What could be improved
-* **Pacing and timing:** Many learners felt sessions or topics were too fast-paced, rushed, intense, or lacked sufficient time for breaks and completing exercises (mentioned 44 times).
-* **Exercise instructions and clarity:** Clearer, more step-by-step instructions, better workflows for Git branching and merging, and clearer breakout room instructions given *before* entering rooms were requested (mentioned 34 times).
-* **Prerequisites, setup, and software:** Better clarity on prerequisites, preparation emails, and resolving technical friction with tools, IDEs, and Windows compatibility (mentioned 18 times).
-* **Foundational basics and direct explanation:** Learners requested more thorough introductions to basic concepts, fewer independent reading blocks, and more direct explanations followed by group discussions (mentioned 12 times).
-* **Material navigation:** Learners reported getting lost due to too many links, folders, information overflow, and fast screen sharing (mentioned 3 times).
-* **Project relevance and scope:** Making projects more realistic, functional, or better tailored to individual research was suggested (mentioned 4 times).
-* **Energy level:** A learner noted that Richèl's high energy could sometimes feel a bit too intense (mentioned 2 times).
 
-## Lars Eklund
-
-Based on 700 pieces of feedback from 25 course days.
-
-### What learners appreciate
-* Group work, breakout rooms, and pair programming: working in small groups, pair programming, changing partners, and discussions (made 45 times).
-* Hands-on exercises and practical examples: interactive exercises, real-life examples, practice time, workflow training, and practical coding (made 30 times).
-* Clear explanations and course materials: teacher explanations, good course documentation, references, code snippets, hints, and examples (made 21 times).
-* Interactive sessions and discussions: good engagement, breakout rooms, and valuable live-viewing/sharing (made 15 times).
-* Good atmosphere: friendly, safe, and informal atmosphere helping learning (made 3 times).
-* Frequent breaks: regular pauses (made 6 times).
-* Enthusiastic and knowledgeable teachers: teachers knowing their subject and being supportive (made 4 times).
-* Good teacher/helper-to-student ratio: allowing for individual help when needed (made 3 times).
-
-### What could be improved
-* Unclear instructions or assignment goals: vague exercise goals, requirements, instructions, schedules, and confusing task handovers (made 26 times).
-* Pace, time management, and density of material: sessions feeling too fast, theory-heavy, rushed, exercises cut short, too much lecturing, and dense morning content (made 18 times).
-* Git and technical difficulties: challenges with VS Code, merging, pushing/pulling, screen sharing, sharing code, and everyone committing at the same time (made 20 times).
-* Prerequisites and differing skill levels: differences in prior programming experience, lack of familiarity with tools, and environment setup issues causing friction (made 13 times).
-* Too much GitHub focus: GitHub covered too heavily or needing to be a separate course (made 3 times).
-* Windows compatibility issues: code snippets and commands not working properly on Windows (made 3 times).
-* Desire for more bathroom breaks (made 2 times).
-* Not enough practice time and lack of time for exercises 2 and 3 during the morning (made 5 times).
+- Some exercises could benefit from step-by-step formats, clearer instructions, or more profound and practical demonstrations. (HPC Python Day 3, 2026-04-23; HPC Python Day 2, 2025-04-25)
+- The pacing can sometimes feel a bit rushed or tight when combining explanations and exercises. (HPC Python Day 2, 2025-11-28; HPC Python Day 2, 2025-04-25)
 
 ## Björn Claremar
 
-Based on 580 pieces of feedback from 34 course days.
+Based on 13 comments from 10 course days: 13 naming Björn Claremar, 0 on course days Björn Claremar taught alone and 0 on sessions Björn Claremar taught.
+
+### Themes
+
+Number of comments that mention a theme, found by keywords:
+
+Theme | Comments
+------|---------
+Clear explanations | 5
+Engaging teaching | 2
+Breakout rooms | 1
+Technical problems | 1
+Course material | 1
 
 ### What learners appreciate
-* Great material, documentation, and references provided (10 mentions)
-* Knowledgeable, patient, and helpful teaching by Björn Claremar (mentioned 9 times)
-* Good social interaction, breakout rooms, and pair programming (7 mentions)
-* Clear organization and structure by Björn Claremar (mentioned 7 times)
-* Positive energy and approachability of Björn Claremar (mentioned 6 times)
-* Good interactive sessions with plenty of time for exercises and good teacher/helper-to-student ratio (6 mentions)
-* Good course format and interactivity, including breakout rooms and a flexible pace (mentioned 5 times)
-* Valuable, clear, and well-structured courses/workshops and helpful schedule, efficiency, and appropriate time allocation (4 mentions each)
+- Björn provides very clear explanations. (NAISS File Transfer 102, 2026-10-02; NAISS Connect and File Transfer course, 2025-05-16)
+- Björn is patient, humble, and supportive during the course. (Bianca workshop, Basic, 2026-09-18; NAISS Connect and File Transfer course, 2025-09-05; NAISS Connect and File Transfer course, 2025-05-16)
+- Björn keeps the course interactive while allowing everyone to work at their own pace. (NAISS File Transfer 102, 2026-10-02)
+- Björn is very knowledgeable and experienced. (NAISS Connect and File Transfer course, 2025-09-05)
+- The explanation of file transfer by Björn is much appreciated. (NAISS Connect and File Transfer course, 2026-02-02)
 
 ### What could be improved
-* Include better/more instructions for Windows users regarding file transfer, code snippets, and commands (6 mentions)
-* Improve exercise instructions, make titles/subsections clearer, and avoid putting practical steps in theory parts (6 mentions)
-* Better time management: too much time in the morning/lectures and not enough time for afternoon exercises/file transfer (6 mentions)
-* Clarify prerequisites (e.g., NAISS SUPR account, GitHub usage) prior to the course (3 mentions)
-* Reduce theory and balance pacing in sessions such as Programming Formalisms (mentioned 3 times)
-* Clearer upfront requirements and cluster info, including centralized documentation regarding different HPC clusters (mentioned 3 times)
-* Fix technical issues with clusters (e.g., Bianca not working) and software integrations (VS code, testing modules) (3 mentions)
-* Reduce context switching, frequent group switching, or excessive breakout rooms (3 mentions)
+- Learners can feel lost and struggle to follow the class when Björn is teaching. (HPC Python Day 3, 2026-04-23)
+- Björn can sometimes come across as a bit too calm or hesitant. (NAISS Connect and File Transfer course, 2025-05-16)
 
-## Birgitte Brydsö
+## Lars Eklund
 
-Based on 244 pieces of feedback from 11 course days.
+Based on 11 comments from 4 course days: 3 naming Lars Eklund, 0 on course days Lars Eklund taught alone and 8 on sessions Lars Eklund taught.
+
+### Themes
+
+Number of comments that mention a theme, found by keywords:
+
+Theme | Comments
+------|---------
+Pace: too fast | 1
+Exercises | 1
+Course material | 1
 
 ### What learners appreciate
-- Excellent, extensive, and well-put-together course materials and documentation that are very useful for future reference (9)
-- Good course pace and timing overall (3)
-- Engaging teaching style with good interaction, breakout rooms, and practical exercises (2)
-- Helpful preparation and setup instructions (2)
-- Clear explanations and easy-to-follow structure (2)
+- Lars provides helpful direct supervision on practical tasks like committing and syncing in VS code. (Programming Formalisms, day 2, 2026-05-05)
+- Learners find the practical sessions on GitHub pull requests, issues, and merge conflicts very useful and impressive. (Programming Formalisms, day 4, 2023-11-30)
+- Lars clarifies the material well when it is flawed or unclear. (Programming Formalisms, day 2, 2026-05-05)
 
 ### What could be improved
-- The teaching pace was sometimes too fast, rushed, or intensive, leaving little time for exercises (8)
-- More time should be allocated for exercises and going through answers together (3)
-- Breakout rooms were sometimes confusing or not preferred; instructions for exercises should be given clearly before entering them (3)
-- Course materials and multiple links/servers could be organized better to reduce initial confusion (2)
-- Information emails and preparation material should be sent earlier than Sunday (2)
-- Avoid fast scrolling during screen sharing over Zoom, as it makes it hard to follow (1)
-- Provide more detailed exercise solutions (1)
-- Keep terminal windows wider during screen sharing so command lines do not wrap awkwardly (1)
+- Lars should avoid rushing through the final parts of the lectures. (Programming Formalisms, whole course, 2023-12-01)
+- Lars could provide more in-depth discussion about data structures and algorithms rather than just introducing them as concepts. (Programming Formalisms, day 4, 2023-11-30)
 
 ## Meike Latz
 
-Based on 101 pieces of feedback from 5 course days.
+Based on 11 comments from 3 course days: 11 naming Meike Latz, 0 on course days Meike Latz taught alone and 0 on sessions Meike Latz taught.
+
+### Themes
+
+Number of comments that mention a theme, found by keywords:
+
+Theme | Comments
+------|---------
+Exercises | 3
+Engaging teaching | 3
+Clear explanations | 2
+Group work, pair programming | 1
 
 ### What learners appreciate
-* Highly praised lectures and teaching by Meike Latz, described as engaging, informative, well-structured, and utilizing great methodological diversity (3 mentions)
-* Positive attitude, high energy, and friendliness (3 mentions)
-* Excellent course structure, clear learning goals, and a great balance between passive learning, practical exercises, and working on own projects (2 mentions)
-* Continuous support, encouragement, and valuable feedback provided by Meike Latz (2 mentions)
-* Flexibility and openness to discussing and using multiple vector illustration programs
-* Punctuality, understanding of everyone's needs, and approachability via Slack
-* Well-developed practice exercises, software tutorials, and self-study documents for tools like Adobe Illustrator and Inkscape
-* Effective use of breakout rooms, small group work, and sketching sessions to build a supportive learning environment
+- Meike Latz delivers lectures and sessions that are super informative, useful, well thought through, and easy to follow. ([Create a plot using `ggplot2`, 2026-10-13]; [Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03])
+- Meike Latz structures and conveys information exceptionally well through a brilliant and thoughtful course format. ([Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03])
+- Meike Latz utilizes great methodological diversity, engaging delivery, and a strong balance of theoretical input and practical exercises. ([Create a plot using `ggplot2`, 2026-10-13]; [Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03])
+- Meike Latz creates a supportive, encouraging, and engaging learning environment by offering continuous iterative feedback and help. ([Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03]; [Intro to R, 2025-04-04])
+- Meike Latz is flexible, punctual, understanding of everyone's needs, and highly knowledgeable and motivated. ([Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03])
 
-### What could be improved
-* Provide more clear information in the syllabus and application process regarding expectations (such as required graphical design skills or the prominent role of R)
-* Clarify the workload and expected working hours for assignments, as some found the course required more time than anticipated
-* Allow more time for specific tools like Mermaid
+## Birgitte Brydsö
 
-## Jon Ander Novella
+Based on 9 comments from 6 course days: 2 naming Birgitte Brydsö, 0 on course days Birgitte Brydsö taught alone and 7 on sessions Birgitte Brydsö taught.
 
-Based on 100 pieces of feedback from 3 course days.
+### Themes
 
-### What learners appreciate
-* Engaging pair programming and interactive hands-on activities (mentioned 5 times)
-* Good balance, right amount of content, and pacing in lectures (mentioned 2 times)
-* Enthusiastic and well-experienced teachers who know what they are talking about
-* Frequent breaks and good social interaction
+Number of comments that mention a theme, found by keywords:
 
-### What could be improved
-* Unclear descriptions, instructions, or handover for exercises, leading to time spent figuring out what to do (mentioned 2 times)
-* Difficulties finding presentation slides and course material on GitHub (mentioned 2 times)
-* Lectures being too long, dense for beginners, or leaving too little practice time
-* Technical issues during pair programming and code sharing
-* Lack of time to finish exercises during sessions
-
-## Pavlin Mitev
-
-Based on 81 pieces of feedback from 10 course days.
+Theme | Comments
+------|---------
+Pace: too fast | 8
+Breakout rooms | 4
+Course material | 4
+Exercises | 3
+Clear explanations | 2
 
 ### What learners appreciate
-
-* Pavlin Mitev is organized and helpful (mentioned 4 times)
-* Pavlin Mitev is a great guy (mentioned 2 times)
-* Pavlin Mitev is very calm and knowledgeable (mentioned 2 times)
-* Pavlin Mitev is very structured, clear, and gives clear instructions (mentioned 2 times)
-* Pavlin Mitev has great energy and a positive attitude (mentioned 2 times)
-* Pavlin Mitev is transparent about the complexity of commands
-* Pavlin Mitev uses interactive elements like Mentimeter well
-* Pavlin Mitev effectively encourages students to teach each other and uses cold calls well
+- Learners appreciate that Birgitte encourages active participation through exercises. (Command Line 201, day 1, 2025-06-02; Command Line 201, day 2, 2025-06-03)
 
 ### What could be improved
-
-* More time for the sessions with Björn and Pavlin in the afternoon (mentioned on 2024-04-19)
-
-## Marcus Lundberg
-
-Based on 81 pieces of feedback from 4 course days.
-
-### What learners appreciate
-
-* Pair programming (mentioned 4 times)
-* Lots of exercises (mentioned 3 times)
-* Hands-on demos that can be used in the future (mentioned 3 times)
-* Frequent breaks (mentioned 3 times)
-* Using HackMD to code rather than screen sharing (mentioned 3 times)
-* Github workflow / CI (mentioned 2 times)
-* Good level of social interaction (mentioned 2 times)
-* Activity diagrams (mentioned 2 times)
-
-### What could be improved
-
-* Unclear description and explanation of exercises (mentioned 6 times)
-* Too many lectures / Zoom fatigue (mentioned 2 times)
-* Too low tempo in the lectures (mentioned 2 times)
-* Unclear difference between use-case and activity diagrams (mentioned 2 times)
-* Need more time to spend on use-case and activity diagrams (mentioned 2 times)
-* Need better written instructions and descriptions for exercises (mentioned 2 times)
+- Learners found the pace of Birgitte sessions too fast, especially regarding definitions. (R, MATLAB and Julia in HPC, R day, 2026-10-19; Command Line 201, 2026-06-03; Command Line 201, day 1, 2025-12-04; Command Line 201, day 2, 2025-12-05)
+- Learners would appreciate more time to work through the examples in Birgitte material and discuss answers together. (Command Line 201, day 1, 2025-06-02; Command Line 201, day 2, 2025-06-03)
+- The type-along teaching style used by Birgitte can be confusing for beginners who want to concentrate on understanding while keeping up with exercises. (R, MATLAB and Julia in HPC, R day, 2026-10-19)
 
 ## Martin Jonsson
 
-Based on 71 pieces of feedback from 4 course days.
+Based on 4 comments from 2 course days: 4 naming Martin Jonsson, 0 on course days Martin Jonsson taught alone and 0 on sessions Martin Jonsson taught.
+
+### Themes
+
+Number of comments that mention a theme, found by keywords:
+
+Theme | Comments
+------|---------
+Exercises | 1
+Course material | 1
+Clear explanations | 1
+
+### What learners appreciate
+- Martin Jonsson gives an accessible presentation about R. ([Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03])
+- The lecture format where learners can follow slides step by step to create a graph is useful. ([Intro to R, 2025-04-04])
+
+### What could be improved
+- The fluency and structure of the presentation by Martin Jonsson could be improved. ([Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03])
+- The placement and organization of the exercise with Martin Jonsson could be more wisely integrated. ([Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03])
+
+## Pavlin Mitev
+
+Based on 3 comments from 2 course days: 2 naming Pavlin Mitev, 0 on course days Pavlin Mitev taught alone and 1 on sessions Pavlin Mitev taught.
+
+### Themes
+
+Number of comments that mention a theme, found by keywords:
+
+Theme | Comments
+------|---------
+Clear explanations | 1
 
 ### What learners appreciate
 
-* Accessible presentation and teaching style by Martin Jonsson (2)
-* Interactive and engaging format with break-out rooms and small exercises (2)
-* Useful step-by-step approach in Martin Jonsson's slides to create graphs
+- The introduction and interactive elements provided by Pavlin Mitev are nice. ([Bianca workshop, Basic, 2025-03-19])
 
 ### What could be improved
 
-* Fluency and structure during R sessions taught by Martin Jonsson
-* Clearer explanation of foundational coding concepts before jumping into exercises
-
-## Lonni Bresancon
-
-Based on 32 pieces of feedback from 2 course days.
-
-### What learners appreciate
-* Positive attitude and high energy (1)
-* Being upbeat and friendly (1)
-
-### What could be improved
-* Make sure talks are relevant to the learning objectives, as Lonni Bresancon's talk was felt to be irrelevant (1)
+- More time should be allocated for the afternoon sessions taught by Pavlin Mitev. ([Bianca workshop, Basic, 2024-04-19])
+- The file transfer session should focus on the graphic file manager as indicated in the course summary rather than exclusively on the terminal. ([Bianca workshop, Basic, 2025-03-19])
+- Students should be instructed beforehand to download tools like FileZilla or WinSCP instead of MobaXterm. ([Bianca workshop, Basic, 2025-03-19])
 
 ## Jayant Yadav
 
-Based on 31 pieces of feedback from 4 course days.
+Based on 1 comment from 1 course day: 1 naming Jayant Yadav, 0 on course days Jayant Yadav taught alone and 0 on sessions Jayant Yadav taught.
+
+### Themes
+
+Number of comments that mention a theme, found by keywords:
+
+Theme | Comments
+------|---------
+Breakout rooms | 1
+Course material | 1
+Clear explanations | 1
 
 ### What learners appreciate
-* Jayant Yadav is organized and helpful (mentioned 4 times)
-* Jayant Yadav is a great guy (mentioned 2 times)
-* Jayant Yadav is very calm (mentioned 2 times)
-* Jayant Yadav provides good hands-on help when needed
-* Jayant Yadav explains things well along the course material (together with Richèl Bilderbeek and Björn Claremar)
-* Jayant Yadav is knowledgeable
-* Jayant Yadav is transparent about the complexity of the commands
-* Jayant Yadav gives clear instructions
+
+- Jayant Yadav is helpful when explaining things along the course material ([Bianca workshop, Basic, 2026-02-06])
+
+## Lonni Bresancon
+
+Based on 1 comment from 1 course day: 1 naming Lonni Bresancon, 0 on course days Lonni Bresancon taught alone and 0 on sessions Lonni Bresancon taught.
+
+### Themes
+
+Number of comments that mention a theme, found by keywords:
+
+Theme | Comments
+------|---------
+Group work, pair programming | 1
+Clear explanations | 1
 
 ### What could be improved
-* The section about GPUs and nodes should start more basic and explain basic computer science terms
-* The structuring of the course could be improved by focusing on Linux coding first before introducing HPC clusters
-* More time could be provided for questions during each section
-* WinSCP could be used as an alternative to Filezilla
-* Information about required setup and creating a login in advance should be communicated more clearly before the course
+- Lonni Bresancon should ensure that talks are clearly relevant to the learning objectives or marked as optional. ([Intro to R 1: Tidyverse, `ggplot2`, 2025-10-03])
 
 ## Pedro Ojeda
 
-Based on 31 pieces of feedback from 1 course days.
+Based on 1 comment from 1 course day: 1 naming Pedro Ojeda, 0 on course days Pedro Ojeda taught alone and 0 on sessions Pedro Ojeda taught.
 
 ### What learners appreciate
 
-* The course materials are really nice, helpful, extensive, and nicely put together (6 times)
-* It was easy to ask questions, and the lecturers or organizers were friendly (1 time)
-* There was time to try things yourself (1 time)
-* The instructions and code given in the course material on GitHub are good (1 time)
-* The break-out sessions helped to ask questions to peers and catch up (1 time)
-* The 'code along' parts were good when they worked and had an appropriate pace (1 time)
-
-### What could be improved
-
-* The teaching speed was a bit high, too much information was presented too fast in the Zoom call, and the course felt rushed at times (5 times)
-* Instructions and expectations for the exercises need to be much clearer, especially before entering breakout rooms (3 times)
-* Too much time spent in breakout rooms, or breakout rooms should be dropped (3 times)
-* More time should be spent on code-along sessions and instructions, or lectures should get more time (2 times)
-* Provide a single entrance point for all material to avoid information overflow and confusion with too many links (2 times)
-* Give an introduction at the beginning about the different servers and the big picture of the supercomputer (2 times)
-* Check in more frequently with students during tasks and manage breakout room pacing better (1 time)
-* Avoid fast scrolling during screen sharing on Zoom, as it makes it hard to follow (1 time)
-
-## Diana Iusan
-
-Based on 9 pieces of feedback from 1 course days.
-
-### What learners appreciate
-
-* The course day was lovely, fresh, and kept the audience awake (1)
-* Cameras on helped learners avoid feeling alone (1)
-* The scheduled breaks were great, and interrupting an exercise for a break was fine (1)
-
-## Rebecca Pitts
-
-Based on 4 pieces of feedback from 1 course days.
-
-### What learners appreciate
-* Awesome course material (mentioned 2 times)
-* Helpful online preparation and setup material (mentioned 1 time)
-* Good that the sessions are recorded (mentioned 1 time)
-
-### What could be improved
-* Record all lectures so learners get the exact taught content (mentioned 1 time)
-* Remove perceived pressure to keep the camera on (mentioned 1 time)
-* Improve initial troubleshooting for running R via terminal/SSH for practicals (mentioned 1 time)
+- Pedro Ojeda delivers great sessions. (R, MATLAB and Julia in HPC, R day, 2025-03-24)
 
