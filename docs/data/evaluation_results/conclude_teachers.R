@@ -18,8 +18,11 @@
 #
 # Usage:
 #
-#   Rscript conclude_teachers.R [repo_folder] [date] [course_name] [schedule]
+#   Rscript conclude_teachers.R [--sessions] repo_folder date \
+#     [course_name] [schedule]
 #
+#  - --sessions: show the sessions and their teachers, as CSV,
+#    instead of only the teachers
 #  - repo_folder: path to a clone of the course's repository, with history
 #  - date: the course date, e.g. 2026-11-23
 #  - course_name: optional, e.g. 'Programming Formalisms, day 2'
@@ -33,7 +36,9 @@
 #   Rscript conclude_teachers.R ~/GitHubs/bianca_workshops 2026-11-23 \
 #     "Bianca workshop, Intermediate" docs/intermediate/schedule.md
 #
-# Output: the teachers, one per line
+# Output: the teachers, one per line, or with '--sessions' a CSV with
+# columns 'teacher' and 'session'. A session taught by two teachers has a
+# row per teacher
 
 # Feedback contains non-ASCII characters, e.g. 'ö', so use UTF-8
 if (!l10n_info()$`UTF-8`) {
@@ -108,8 +113,9 @@ split_row <- function(line) {
 #' @param day_col index of the day column, NA if absent
 #' @param heading_day the day from the heading above the table,
 #'   e.g. 'Day 3', used if there is no day column
-#' @return a data frame with columns 'teacher' and 'day'
-read_table <- function(lines, col, day_col, heading_day = "") {
+#' @param topic_col index of the topic column, NA if absent
+#' @return a data frame with columns 'teacher', 'day' and 'session'
+read_table <- function(lines, col, day_col, heading_day = "", topic_col = NA) {
   rows <- lapply(lines, split_row)
   rows <- rows[vapply(rows, length, 1) >= col]
   day_cells <- if (is.na(day_col)) {
@@ -123,17 +129,38 @@ read_table <- function(lines, col, day_col, heading_day = "") {
   days <- Reduce(function(previous, cell) {
     if (cell %in% c(".", "")) previous else cell
   }, day_cells, accumulate = TRUE, "")[-1]
-  data.frame(teacher = vapply(rows, `[`, "", col), day = days)
+  sessions <- if (is.na(topic_col)) {
+    rep("", length(rows))
+  } else {
+    vapply(rows, function(row) {
+      if (length(row) >= topic_col) row[topic_col] else ""
+    }, "")
+  }
+  data.frame(
+    teacher = vapply(rows, `[`, "", col), day = days,
+    session = clean_session(sessions)
+  )
 }
 
-#' Read the cells of the teacher and day columns of the Markdown
+#' Clean the title of a session, e.g. '[Login](login.md)' becomes 'Login'
+clean_session <- function(text) {
+  text <- gsub("\\[([^]]*)\\]\\([^)]*\\)", "\\1", text)
+  text <- gsub("<!--.*?-->", "", text, perl = TRUE)
+  text <- gsub(":[a-z_]+:|[*`]", "", text)
+  trimws(gsub("\\s+", " ", text))
+}
+
+#' Read the cells of the teacher, day and topic columns of the Markdown
 #' tables in a schedule
-#' @return a data frame with columns 'teacher' and 'day'
+#' @return a data frame with columns 'teacher', 'day' and 'session'
 read_schedule_tables <- function(text) {
   lines <- strsplit(text, "\n")[[1]]
   teacher_regex <- "^(who|teachers?|teacher\\(s\\)|lecturer)$"
+  topic_regex <- "^(what|topic|subject|description|title|session|content)$"
   is_table_row <- grepl("\\|", lines)
-  tables <- list(data.frame(teacher = character(0), day = character(0)))
+  tables <- list(data.frame(
+    teacher = character(0), day = character(0), session = character(0)
+  ))
   heading_day <- ""
   day_regex <- paste0(
     "\\b(day [0-9]+|monday|tuesday|wednesday|thursday|friday|",
@@ -159,8 +186,9 @@ read_schedule_tables <- function(text) {
     while (last <= length(lines) && is_table_row[last]) last <- last + 1
     if (last > first) {
       day_col <- grep("^day$", header, ignore.case = TRUE)[1]
+      topic_col <- grep(topic_regex, header, ignore.case = TRUE)[1]
       tables[[length(tables) + 1]] <- read_table(
-        lines[first:(last - 1)], col, day_col, heading_day
+        lines[first:(last - 1)], col, day_col, heading_day, topic_col
       )
     }
     i <- last
@@ -198,41 +226,70 @@ select_course_day <- function(schedule, date, course_name) {
   schedule
 }
 
+#' Expand abbreviations and first names of teachers to full names
+#' @param teachers the teachers, e.g. 'R' or 'Björn'
+#' @param legend the legend of the schedule, see 'read_legend'
+expand_names <- function(teachers, legend = character(0)) {
+  teachers <- ifelse(teachers %in% names(legend), legend[teachers], teachers)
+  ifelse(teachers %in% names(full_names), full_names[teachers], teachers)
+}
+
+#' Conclude the sessions and their teachers from the text of a schedule
+#' @param text the text of the schedule
+#' @param date the course date, e.g. '2026-11-23'
+#' @param course_name the course name, e.g. 'Programming Formalisms, day 2'
+#' @return a data frame with columns 'teacher' and 'session',
+#'   with one row per teacher per session
+parse_schedule_sessions <- function(text, date, course_name = "") {
+  if (grepl("^start\tend\ttitle\tattendees", text)) {
+    schedule <- read.delim(text = text, quote = "")
+    schedule <- schedule[substr(schedule$start, 1, 10) == date, ]
+    schedule <- data.frame(
+      teacher = schedule$attendees, session = clean_session(schedule$title)
+    )
+    legend <- character(0)
+  } else {
+    schedule <- select_course_day(
+      read_schedule_tables(text), date, course_name
+    )
+    legend <- read_legend(text)
+  }
+  rows <- lapply(seq_len(nrow(schedule)), function(i) {
+    teachers <- expand_names(split_teachers(schedule$teacher[i]), legend)
+    teachers <- teachers[!teachers %in% not_teachers]
+    data.frame(
+      teacher = teachers, session = rep(schedule$session[i], length(teachers))
+    )
+  })
+  empty <- data.frame(teacher = character(0), session = character(0))
+  sessions <- do.call(rbind, c(list(empty), rows))
+  unique(sessions)
+}
+
 #' Conclude the teachers from the text of a schedule
 #' @param text the text of the schedule
 #' @param date the course date, e.g. '2026-11-23'
 #' @param course_name the course name, e.g. 'Programming Formalisms, day 2'
 parse_schedule <- function(text, date, course_name = "") {
-  if (grepl("^start\tend\ttitle\tattendees", text)) {
-    schedule <- read.delim(text = text, quote = "")
-    schedule <- schedule[substr(schedule$start, 1, 10) == date, ]
-    return(unique(split_teachers(schedule$attendees)))
-  }
-  schedule <- select_course_day(read_schedule_tables(text), date, course_name)
-  teachers <- split_teachers(schedule$teacher)
-  legend <- read_legend(text)
-  teachers <- ifelse(teachers %in% names(legend), legend[teachers], teachers)
-  teachers <- ifelse(teachers %in% names(full_names),
-    full_names[teachers], teachers
-  )
-  unique(teachers[!teachers %in% not_teachers])
+  unique(parse_schedule_sessions(text, date, course_name)$teacher)
 }
 
-#' Conclude the teachers of a course day from the schedule
-#' in the course's repository, as it was on the course date
+#' Conclude the sessions and their teachers of a course day from the
+#' schedule in the course's repository, as it was on the course date
 #'
 #' @param repo_folder path to a clone of the course's repository
 #' @param date the course date, e.g. '2026-11-23'
 #' @param course_name the course name, e.g. 'Programming Formalisms, day 2'
 #' @param schedule path of the schedule in the repository, NA to search
-#' @return the teachers, an empty vector if none are found
-conclude_teachers <- function(repo_folder, date, course_name = "",
+#' @return a data frame with columns 'teacher' and 'session'
+conclude_sessions <- function(repo_folder, date, course_name = "",
                               schedule = NA) {
+  sessions <- data.frame(teacher = character(0), session = character(0))
   commit <- run_git(
     repo_folder, "rev-list", "-1", paste0("--before=", date, " 23:59"), "HEAD"
   )
   if (length(commit) == 0) {
-    return(character(0))
+    return(sessions)
   }
   files <- run_git(repo_folder, "ls-tree", "-r", "--name-only", commit)
   if (!is.na(schedule)) {
@@ -245,31 +302,48 @@ conclude_teachers <- function(repo_folder, date, course_name = "",
       files[files %in% c("README.md", "docs/index.md", "docs-mk/index.md")]
     }
   }
-  teachers <- character(0)
   for (file in files) {
-    text <- run_git(repo_folder, "show", paste0(commit, ":", file))
-    teachers <- c(
-      teachers, parse_schedule(paste(text, collapse = "\n"), date, course_name)
+    text <- paste(run_git(repo_folder, "show", paste0(commit, ":", file)),
+      collapse = "\n"
+    )
+    sessions <- rbind(
+      sessions, parse_schedule_sessions(text, date, course_name)
     )
   }
-  unique(teachers)
+  unique(sessions)
+}
+
+#' Conclude the teachers of a course day from the schedule
+#' in the course's repository, as it was on the course date
+#'
+#' @inheritParams conclude_sessions
+#' @return the teachers, an empty vector if none are found
+conclude_teachers <- function(repo_folder, date, course_name = "",
+                              schedule = NA) {
+  unique(conclude_sessions(repo_folder, date, course_name, schedule)$teacher)
 }
 
 main <- function() {
   args <- commandArgs(trailingOnly = TRUE)
+  show_sessions <- "--sessions" %in% args
+  args <- args[args != "--sessions"]
   if (length(args) < 2) {
     stop(
       "Usage: Rscript conclude_teachers.R repo_folder date ",
       "[course_name] [schedule]"
     )
   }
-  teachers <- conclude_teachers(
+  sessions <- conclude_sessions(
     repo_folder = args[1],
     date = args[2],
     course_name = if (length(args) >= 3) args[3] else "",
     schedule = if (length(args) >= 4) args[4] else NA
   )
-  writeLines(enc2utf8(teachers), useBytes = TRUE)
+  if (show_sessions) {
+    write.csv(sessions, stdout(), row.names = FALSE)
+  } else {
+    writeLines(enc2utf8(unique(sessions$teacher)), useBytes = TRUE)
+  }
 }
 
 # Run only when called as a script, not when sourced

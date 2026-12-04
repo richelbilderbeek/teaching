@@ -103,7 +103,8 @@ hpc_cluster_names <- c(
 #'  - only names of HPC clusters, e.g. 'Pelle' or 'Arrhenius'
 #'  - only a number or a dash, e.g. '0.733333333333333' or '-'
 #'  - number of answers, e.g. '5 answers' or '1 response'
-#'  - counts of survey answers, e.g. 'Agree completely 2' or 'Adequate 3'
+#'  - counts of survey answers, e.g. 'Agree completely 2', 'Adequate 3'
+#'    or 'Too slow 0'
 #'  - numbered section titles of reports, e.g. '7.4. Average Number'
 is_ignored_line <- function(text) {
   is_mean_statistics <- grepl("\\bMean:", text) &
@@ -117,7 +118,8 @@ is_ignored_line <- function(text) {
   )
   likert_regex <- paste0(
     "^(strongly |completely )?",
-    "(agree|disagree|neutral|adequate|inadequate|no strong feelings)",
+    "(agree|disagree|neutral|adequate|inadequate|no strong feelings|",
+    "too fast|too slow|just right|about right)",
     "( completely| strongly)? [0-9]+$"
   )
   is_survey_count <- grepl(likert_regex, text, ignore.case = TRUE)
