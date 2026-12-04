@@ -19,6 +19,7 @@ on:
       - docs/data/evaluation_results/collect_feedback.R
       - docs/data/evaluation_results/create_feedback_md.R
       - docs/data/evaluation_results/summarize_feedback.R
+      - docs/data/evaluation_results/teachers.csv
   workflow_dispatch:
   schedule:
     - cron: "0 0 1 * *"

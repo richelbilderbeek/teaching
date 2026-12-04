@@ -9,14 +9,15 @@
 #
 # How it works:
 #
-#  1. Only the feedback that mentions a teacher by name is used,
-#     see 'teacher_names'
-#  2. The feedback is split into chunks, each chunk is summarized per teacher
-#  3. These summaries are merged into one summary per teacher
+#  1. teachers.csv lists the teachers per course and date
+#  2. Per teacher, the feedback of the courses they taught is summarized.
+#     If this does not fit in one request, the feedback is split into
+#     chunks that are summarized first, after which these summaries
+#     are merged
 #
 # Usage:
 #
-#   Rscript summarize_feedback.R [feedback.csv] [summary.md]
+#   Rscript summarize_feedback.R [feedback.csv] [summary.md] [teachers.csv]
 
 library(httr)
 library(jsonlite)
@@ -35,45 +36,19 @@ md_filename <- if (length(args) >= 2) {
 } else {
   "evaluation_results_summary.md"
 }
+teachers_filename <- if (length(args) >= 3) {
+  args[3]
+} else {
+  file.path(dirname(csv_filename), "teachers.csv")
+}
 
 gemini_model <- Sys.getenv("GEMINI_MODEL", unset = "gemini-3.5-flash-lite")
-
-# Names of teachers. Feedback that mentions the first name or surname
-# of one of these teachers is summarized
-teacher_names <- c(
-  "Richèl Bilderbeek",
-  "Birgitte",
-  "Björn",
-  "Jayant",
-  "Lars",
-  "Lonni Bresancon",
-  "Martin Jonsson",
-  "Meike Latz",
-  "Pavlin",
-  "Pedro",
-  "Sahar",
-  "Stefan"
-)
-
-#' Does a text mention a teacher by first name or surname?
-mentions_teacher <- function(texts, names = teacher_names) {
-  words <- unlist(strsplit(names, " "))
-  regex <- paste0("\\b(", paste(words, collapse = "|"), ")\\b")
-  grepl(regex, texts, perl = TRUE)
-}
 
 # Maximum number of characters of feedback per request
 max_chunk_size <- 60000
 
-context <- paste(
-  "You analyse course evaluations of the teacher Richèl Bilderbeek.",
-  "Richèl taught all these courses, sometimes together with other teachers.",
-  "Each line is the feedback of one learner that mentions",
-  "one or more teachers by name, as",
-  "'[course name, course date, feedback type] feedback'.",
-  "Only summarize what the feedback says about the named teachers.",
-  "Use the spelling 'Richèl' for Richèl Bilderbeek."
-)
+# Seconds to wait between requests, to stay below the rate limit
+seconds_between_requests <- 5
 
 #' Ask Gemini a question. Retries if the rate limit is reached
 ask_gemini <- function(prompt) {
@@ -83,6 +58,7 @@ ask_gemini <- function(prompt) {
   )
   body <- list(contents = list(list(parts = list(list(text = prompt)))))
   for (attempt in 1:5) {
+    Sys.sleep(seconds_between_requests)
     response <- httr::POST(
       url,
       httr::add_headers(`x-goog-api-key` = Sys.getenv("GEMINI_API_KEY")),
@@ -115,100 +91,139 @@ split_in_chunks <- function(lines, max_size) {
   unname(split(lines, chunk_ids))
 }
 
-if (Sys.getenv("GEMINI_API_KEY") == "") {
-  stop("Environment variable GEMINI_API_KEY is not set")
-}
-
-feedback <- read.csv(csv_filename, encoding = "UTF-8")
-n_feedback <- nrow(feedback)
-feedback <- feedback[mentions_teacher(feedback$feedback), ]
-message(
-  "Using ", nrow(feedback), " of ", n_feedback,
-  " lines of feedback that mention a teacher by name"
-)
-lines <- paste0(
-  "[", feedback$course_name, ", ", feedback$course_date, ", ",
-  feedback$feedback_type, "] ", feedback$feedback
-)
-chunks <- split_in_chunks(lines, max_chunk_size)
-message(
-  "Summarizing ", length(lines), " lines of feedback in ",
-  length(chunks), " chunks, using ", gemini_model
-)
-
-# The teachers mentioned, e.g. 'Richèl, Björn', to make sure
-# each gets a section
-mentioned_names <- teacher_names[vapply(teacher_names, function(name) {
-  any(mentions_teacher(feedback$feedback, name))
-}, TRUE)]
-message("Teachers mentioned: ", paste(mentioned_names, collapse = ", "))
-
-output_format <- paste(
-  "Write one summary in Markdown.",
-  "Write a level 2 heading for each of these teachers:",
-  paste(mentioned_names, collapse = ", "),
-  "(learners may mention a teacher by first name or surname only).",
-  "Put Richèl first, then the other teachers",
-  "sorted by how often they are mentioned.",
-  "Do not skip any teacher, even if mentioned only once.",
-  "Below each heading, write the sections",
-  "'What learners appreciate' and 'What could be improved',",
-  "as bulleted lists, with the most common points first.",
-  "Leave out a section if there are no points for it.",
-  "Any mention of a teacher counts as a point,",
-  "e.g. 'X's sessions' as an answer to 'What did you like best?'",
-  "is something learners appreciate.",
-  "Mention how often a point was made, if more than once.",
-  "Do not add a title, nor an introduction or conclusion."
-)
-
-if (length(chunks) == 1) {
-  message("Summarizing the feedback")
-  summary <- ask_gemini(paste(
-    context, output_format,
-    "\n\nFeedback:\n\n", paste(chunks[[1]], collapse = "\n")
-  ))
-} else {
-  chunk_summaries <- character(0)
-  for (i in seq_along(chunks)) {
-    message("Summarizing chunk ", i, " of ", length(chunks))
-    chunk_summaries[i] <- ask_gemini(paste(
-      context,
-      "Below is part of the feedback.",
-      "For each teacher named in it, list what learners appreciated and",
-      "what could be improved, with how often each point was made.",
-      "Do not skip any teacher. Be concrete and keep it short.",
-      "\n\nFeedback:\n\n",
-      paste(chunks[[i]], collapse = "\n")
-    ))
-  }
-  message("Merging the summaries")
-  summary <- ask_gemini(paste(
-    context,
-    "Below are summaries of parts of all the feedback.",
-    "Merge these.", output_format,
-    "\n\nSummaries:\n\n",
-    paste(chunk_summaries, collapse = "\n\n---\n\n")
-  ))
-}
-
 #' Remove placeholders, e.g. '* (No points mentioned)',
-#' and the level 3 headings of sections that become empty
+#' and the headings of sections that become empty
 remove_empty_sections <- function(lines) {
   lines <- lines[!grepl("^\\s*[-*] *\\(no points", lines, ignore.case = TRUE)]
   is_content <- nzchar(trimws(lines))
   keep <- vapply(seq_along(lines), function(i) {
-    if (!grepl("^### ", lines[i])) return(TRUE)
+    if (!grepl("^###", lines[i])) return(TRUE)
     next_lines <- lines[-seq_len(i)][is_content[-seq_len(i)]]
     length(next_lines) > 0 && !grepl("^#", next_lines[1])
   }, TRUE)
   lines[keep]
 }
 
-summary <- paste(
-  remove_empty_sections(strsplit(trimws(summary), "\n")[[1]]),
-  collapse = "\n"
+#' Get the context of the prompts, for one teacher
+get_context <- function(teacher) {
+  paste(
+    paste0("You analyse course evaluations of the teacher ", teacher, "."),
+    "Each line is the feedback of one learner on a course day, as",
+    "'[course name, course date, teachers of that day] feedback'.",
+    "Summarize what this feedback says about", teacher, "and the",
+    paste0("course days ", teacher, " taught:"),
+    "feedback that names", teacher, "is about", paste0(teacher, ";"),
+    "feedback that names another teacher is about that other teacher",
+    "and must be ignored;",
+    "feedback that names no teacher is about the course day as a whole,",
+    "which", teacher, "taught together with the other teachers of that day.",
+    "Learners may use first names only, e.g. 'Björn' for 'Björn Claremar'.",
+    "Refer to teachers by name, not by 'he' or 'she'.",
+    "Use the spelling 'Richèl' for Richèl Bilderbeek."
+  )
+}
+
+output_format <- paste(
+  "Write the summary in Markdown, with the level 3 headings",
+  "'What learners appreciate' and 'What could be improved',",
+  "each followed by a bulleted list, with the most common points first.",
+  "Mention how often a point was made, if more than once.",
+  "Leave out a section if there are no points for it.",
+  "Be concrete and keep it short: at most 8 points per section.",
+  "Do not add a title, nor an introduction or conclusion."
 )
+
+#' Summarize the feedback of one teacher
+summarize_teacher <- function(teacher, lines) {
+  context <- get_context(teacher)
+  chunks <- split_in_chunks(lines, max_chunk_size)
+  message(
+    "Summarizing ", length(lines), " lines of feedback for ", teacher,
+    " in ", length(chunks), " chunk(s)"
+  )
+  if (length(chunks) == 1) {
+    return(ask_gemini(paste(
+      context, output_format,
+      "\n\nFeedback:\n\n", paste(chunks[[1]], collapse = "\n")
+    )))
+  }
+  chunk_summaries <- vapply(chunks, function(chunk) {
+    ask_gemini(paste(
+      context,
+      "Below is part of the feedback.",
+      "List what learners appreciated and what could be improved,",
+      "with how often each point was made. Be concrete and keep it short.",
+      "\n\nFeedback:\n\n", paste(chunk, collapse = "\n")
+    ))
+  }, "")
+  ask_gemini(paste(
+    context,
+    "Below are summaries of parts of the feedback. Merge these.",
+    output_format,
+    "\n\nSummaries:\n\n",
+    paste(chunk_summaries, collapse = "\n\n---\n\n")
+  ))
+}
+
+if (Sys.getenv("GEMINI_API_KEY") == "") {
+  stop("Environment variable GEMINI_API_KEY is not set")
+}
+
+feedback <- read.csv(csv_filename, encoding = "UTF-8")
+feedback <- feedback[
+  !feedback$feedback %in% c("No feedback found", "Only inline feedback found"),
+]
+teachers <- read.csv(teachers_filename, encoding = "UTF-8")
+
+# Teachers of each course day, e.g. 'Richèl Bilderbeek, Björn Claremar'
+course_days <- paste(teachers$course_name, teachers$course_date)
+teachers_per_day <- tapply(
+  teachers$teacher, course_days, paste, collapse = ", "
+)
+feedback_days <- paste(feedback$course_name, feedback$course_date)
+missing_days <- unique(feedback_days[!feedback_days %in% course_days])
+if (length(missing_days) > 0) {
+  warning(
+    "Course days without teachers in ", teachers_filename, ": ",
+    paste(missing_days, collapse = "; ")
+  )
+}
+lines <- paste0(
+  "[", feedback$course_name, ", ", feedback$course_date, ", ",
+  teachers_per_day[feedback_days], "] ", feedback$feedback
+)
+
+# Teachers, sorted by the amount of feedback, with Richèl first
+n_lines <- vapply(unique(teachers$teacher), function(teacher) {
+  sum(feedback_days %in% course_days[teachers$teacher == teacher])
+}, 1)
+n_lines <- n_lines[n_lines > 0]
+teacher_order <- names(sort(n_lines, decreasing = TRUE))
+teacher_order <- unique(c("Richèl Bilderbeek", teacher_order))
+teacher_order <- teacher_order[teacher_order %in% names(n_lines)]
+message(
+  "Summarizing feedback for ", length(teacher_order), " teachers, using ",
+  gemini_model
+)
+
+sections <- character(0)
+for (teacher in teacher_order) {
+  is_taught <- feedback_days %in% course_days[teachers$teacher == teacher]
+  summary <- summarize_teacher(teacher, lines[is_taught])
+  summary <- remove_empty_sections(strsplit(trimws(summary), "\n")[[1]])
+  sections <- c(
+    sections,
+    paste0("## ", teacher),
+    "",
+    paste0(
+      "Based on ", sum(is_taught), " pieces of feedback from ",
+      length(unique(feedback_days[is_taught])), " course days."
+    ),
+    "",
+    summary,
+    ""
+  )
+}
 
 lines <- c(
   "# Evaluation results summary",
@@ -219,12 +234,12 @@ lines <- c(
     "by [`summarize_feedback.R`](summarize_feedback.R)."
   ),
   paste0(
-    "Only the ", nrow(feedback), " pieces of feedback ",
-    "that mention a teacher by name are used."
+    "The teachers per course day are in [`teachers.csv`](teachers.csv). ",
+    "Feedback that names no teacher counts for all teachers of that day."
   ),
   "As this is written by an LLM, it may contain mistakes.",
   "",
-  trimws(summary)
+  sections
 )
 writeLines(enc2utf8(lines), md_filename, useBytes = TRUE)
 message("Wrote summary to ", md_filename)
