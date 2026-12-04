@@ -410,10 +410,12 @@ summarize_teacher <- function(teacher, lines) {
 }
 
 #' Make the Markdown of the LLM consistent: '-' bullets, no bold text,
-#' no placeholders, no headings of empty sections
+#' no placeholders, no headings of empty sections.
+#' Only headings, bullets and empty lines are kept
 clean_summary <- function(summary) {
   lines <- strsplit(trimws(summary), "\n")[[1]]
   lines <- sub("^(\\s*)[*+] ", "\\1- ", lines)
+  lines <- lines[grepl("^(#|\\s*- |\\s*$)", lines)]
   lines <- gsub("\\*\\*|__", "", lines)
   lines <- lines[!grepl("^\\s*- *\\(no points", lines, ignore.case = TRUE)]
   is_content <- nzchar(trimws(lines))
