@@ -479,21 +479,42 @@ collect_txt_feedback <- function(page, blocks) {
 #'  - links to local files, e.g. 'script used: [analyse.R](analyse.R)'
 #'  - task lists, e.g. '[ ] More code examples'
 #'  - metadata, e.g. 'Number of evaluation results: 12'
+#'  - notes and replies of teachers, e.g. 'TODO: mention this tomorrow',
+#'    'Richèl: I am happy to hear this!' or 'We agree that ...'
 is_not_feedback <- function(text) {
   grepl("^[0-9/ .,+-]*$", text) |
     grepl("^[^:]{1,40}:\\s*\\S{0,15}$", text) |
     grepl("^\\*\\*[^*]+:\\*\\*", text) |
     grepl("\\]\\((?!https?://)[^)]*\\)", text, perl = TRUE) |
     grepl("^\\[[ xX]\\] ", text) |
-    grepl("^Number of ", text)
+    grepl("^Number of ", text) |
+    is_teacher_note(text)
+}
+
+#' Is a text a note or reply of a teacher, e.g. 'TODO: mention this',
+#' 'Richèl: I am happy to hear this!' or 'We agree that ...'?
+is_teacher_note <- function(text) {
+  teacher_reply <- paste0(
+    "^(Richèl|Richel|Björn|Bjorn|Lars|Pavlin|Jayant|Birgitte|Diana|",
+    "Marcus|Meike|Martin|Pedro|Rebecca)\\s*:"
+  )
+  grepl(teacher_reply, text) |
+    grepl("^(TODO|Already done)\\b", text) |
+    grepl("^We (agree|think|don.?t|often|will|should)\\b", text)
 }
 
 #' Is a heading above content that is not the feedback of learners,
-#' e.g. 'Data', 'Results' or 'Confidence report'?
+#' e.g. 'Data', 'Results', 'Confidence report' or the notes of teachers,
+#' e.g. 'Action points by teachers' or 'Feedback from another teacher'?
 is_non_feedback_heading <- function(heading) {
   heading <- tolower(strip_md_links(heading))
+  teacher_notes <- paste0(
+    "teachers only|by teachers?\\b|from another teacher|action points|",
+    "reflection points|teacher reflection"
+  )
   heading %in% c("data", "raw data", "results", "analysis", "charts") |
-    grepl("confidence|teachers only|success score", heading)
+    grepl("confidence|success score", heading) |
+    grepl(teacher_notes, heading)
 }
 
 #' Collect the feedback from the bulleted lists below headings
