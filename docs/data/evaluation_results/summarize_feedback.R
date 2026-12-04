@@ -38,26 +38,27 @@ md_filename <- if (length(args) >= 2) {
 
 gemini_model <- Sys.getenv("GEMINI_MODEL", unset = "gemini-3.5-flash-lite")
 
-# Names of teachers, as first names and surnames.
-# Only feedback that mentions one of these names is summarized
+# Names of teachers. Feedback that mentions the first name or surname
+# of one of these teachers is summarized
 teacher_names <- c(
-  "Richèl", "Bilderbeek",
+  "Richèl Bilderbeek",
   "Birgitte",
   "Björn",
   "Jayant",
   "Lars",
-  "Lonni", "Bresancon",
-  "Martin", "Jonsson",
-  "Meike", "Latz",
+  "Lonni Bresancon",
+  "Martin Jonsson",
+  "Meike Latz",
   "Pavlin",
   "Pedro",
   "Sahar",
   "Stefan"
 )
 
-#' Does a text mention a teacher by name?
-mentions_teacher <- function(texts) {
-  regex <- paste0("\\b(", paste(teacher_names, collapse = "|"), ")\\b")
+#' Does a text mention a teacher by first name or surname?
+mentions_teacher <- function(texts, names = teacher_names) {
+  words <- unlist(strsplit(names, " "))
+  regex <- paste0("\\b(", paste(words, collapse = "|"), ")\\b")
   grepl(regex, texts, perl = TRUE)
 }
 
@@ -138,7 +139,7 @@ message(
 # The teachers mentioned, e.g. 'Richèl, Björn', to make sure
 # each gets a section
 mentioned_names <- teacher_names[vapply(teacher_names, function(name) {
-  any(grepl(paste0("\\b", name, "\\b"), feedback$feedback, perl = TRUE))
+  any(mentions_teacher(feedback$feedback, name))
 }, TRUE)]
 message("Teachers mentioned: ", paste(mentioned_names, collapse = ", "))
 
@@ -146,8 +147,7 @@ output_format <- paste(
   "Write one summary in Markdown.",
   "Write a level 2 heading for each of these teachers:",
   paste(mentioned_names, collapse = ", "),
-  "(some of these are the surnames of the same teacher,",
-  "use one heading per teacher, using the full name if known).",
+  "(learners may mention a teacher by first name or surname only).",
   "Put Richèl first, then the other teachers",
   "sorted by how often they are mentioned.",
   "Do not skip any teacher, even if mentioned only once.",
@@ -155,6 +155,9 @@ output_format <- paste(
   "'What learners appreciate' and 'What could be improved',",
   "as bulleted lists, with the most common points first.",
   "Leave out a section if there are no points for it.",
+  "Any mention of a teacher counts as a point,",
+  "e.g. 'X's sessions' as an answer to 'What did you like best?'",
+  "is something learners appreciate.",
   "Mention how often a point was made, if more than once.",
   "Do not add a title, nor an introduction or conclusion."
 )
@@ -188,6 +191,24 @@ if (length(chunks) == 1) {
     paste(chunk_summaries, collapse = "\n\n---\n\n")
   ))
 }
+
+#' Remove placeholders, e.g. '* (No points mentioned)',
+#' and the level 3 headings of sections that become empty
+remove_empty_sections <- function(lines) {
+  lines <- lines[!grepl("^\\s*[-*] *\\(no points", lines, ignore.case = TRUE)]
+  is_content <- nzchar(trimws(lines))
+  keep <- vapply(seq_along(lines), function(i) {
+    if (!grepl("^### ", lines[i])) return(TRUE)
+    next_lines <- lines[-seq_len(i)][is_content[-seq_len(i)]]
+    length(next_lines) > 0 && !grepl("^#", next_lines[1])
+  }, TRUE)
+  lines[keep]
+}
+
+summary <- paste(
+  remove_empty_sections(strsplit(trimws(summary), "\n")[[1]]),
+  collapse = "\n"
+)
 
 lines <- c(
   "# Evaluation results summary",
