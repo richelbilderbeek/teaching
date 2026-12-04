@@ -9,134 +9,125 @@ As this is written by an LLM, it may contain mistakes.
 Based on 1367 pieces of feedback from 74 course days.
 
 ### What learners appreciate
-* **Enthusiasm, energy, and positive attitude:** Richèl is cheerful, enthusiastic, brings a positive and lively energy to the classroom, and shows genuine excitement about the content. *(Mentioned 25 times)*
-* **Clear and useful materials:** The course materials, website, documentation, ReadTheDocs, and GitHub resources are well-structured, clear, and easy to revisit. *(Mentioned 29 times)*
-* **Helpful, supportive, and approachable:** Richèl provides great hands-on help, personal attention, and is super supportive, patient, humble, and friendly, creating a safe and encouraging environment. *(Mentioned 21 times)*
-* **Hands-on exercises and practical focus:** Learners liked the practical exercises, pair programming, breakout rooms, terminal tasks, live demos, and applying theory to practice. *(Mentioned 32 times)*
-* **Clear teaching style and pace:** Richèl keeps a good beginner-friendly pace, explains concepts clearly, and makes instructions easy to follow. *(Mentioned 14 times)*
-* **Interactive sessions and engagement:** The sessions are interactive, dynamic, and engaging, utilizing questions effectively to make students comfortable. *(Mentioned 11 times)*
-* **Knowledgeability and expertise:** Richèl demonstrates strong knowledge and expertise during the courses. *(Mentioned 5 times)*
-* **Nice personal details and atmosphere:** Richèl pays attention to details like explaining how to pronounce his name, and including cats or animals in the course. *(Mentioned 3 times)*
+* **Interactive and engaging teaching style:** Learners praised Richèl for being enthusiastic, positive, energetic, friendly, cheerful, humorous, and putting participants at ease (mentioned 37 times).
+* **Hands-on exercises and practical structure:** Pair programming, type-alongs, breakout rooms, and practical exercises across the course days were widely valued (mentioned 57 times).
+* **Clarity of materials and explanations:** Richèl was appreciated for making concepts clear, providing helpful practical demos, and offering well-structured course materials, websites, and documentation (mentioned 27 times).
+* **Support and responsiveness:** Learners highlighted Richèl's personal attention, patience, helpful troubleshooting, and encouragement of questions and discussions (mentioned 29 times).
+* **Schedule and organization:** Richèl was appreciated for maintaining a clear schedule, discipline, and well-organized course days supported by multiple teachers (mentioned 24 times).
 
 ### What could be improved
-* **Pacing and time management:** Sessions were often perceived as too fast-paced, rushed, or heavy on theory, leaving too little time for exercises, breaks, or reflection. *(Mentioned 41 times)*
-* **Clarity of instructions and exercises:** Exercise descriptions, instructions, breakout room handovers, and material descriptions were sometimes vague, confusing, or lacked step-by-step guidance. *(Mentioned 36 times)*
-* **Foundational explanations and prerequisites:** Learners experienced gaps or difficulties with foundational prerequisites (such as prior knowledge in R, Python, Git, terminal usage, or VS Code), leading to mixed skill-level challenges. *(Mentioned 20 times)*
-* **Technical and software setup issues:** Technical problems, tool issues, cluster access, outdated code, Windows compatibility, and software installations caused friction. *(Mentioned 13 times)*
-* **Structure, navigation, and schedule:** Finding materials across multiple links or folders was difficult, and there was occasional confusion regarding daily schedules or course structure. *(Mentioned 12 times)*
-* **Course content balance and GitHub focus:** Some learners suggested adjusting course duration, spreading content out, or reducing the heavy focus on GitHub exercises. *(Mentioned 8 times)*
-* **Break management:** Breaks should be strictly for resting rather than being used for reading instructions. *(Mentioned 2 times)*
+* **Pacing and timing:** Many learners felt sessions or topics were too fast-paced, rushed, intense, or lacked sufficient time for breaks and completing exercises (mentioned 44 times).
+* **Exercise instructions and clarity:** Clearer, more step-by-step instructions, better workflows for Git branching and merging, and clearer breakout room instructions given *before* entering rooms were requested (mentioned 34 times).
+* **Prerequisites, setup, and software:** Better clarity on prerequisites, preparation emails, and resolving technical friction with tools, IDEs, and Windows compatibility (mentioned 18 times).
+* **Foundational basics and direct explanation:** Learners requested more thorough introductions to basic concepts, fewer independent reading blocks, and more direct explanations followed by group discussions (mentioned 12 times).
+* **Material navigation:** Learners reported getting lost due to too many links, folders, information overflow, and fast screen sharing (mentioned 3 times).
+* **Project relevance and scope:** Making projects more realistic, functional, or better tailored to individual research was suggested (mentioned 4 times).
+* **Energy level:** A learner noted that Richèl's high energy could sometimes feel a bit too intense (mentioned 2 times).
 
 ## Lars Eklund
 
 Based on 700 pieces of feedback from 25 course days.
 
 ### What learners appreciate
-
-* Group work, small groups, and breakout room discussions (mentioned 20 times)
-* Practical examples, hands-on exercises, and coding sessions (mentioned 15 times)
-* Real-life and industry examples combined with theory (mentioned 5 times)
-* Changing partners/groups during pair programming (mentioned 5 times)
-* Good course material, documentation, and useful code snippets/references for future use (mentioned 4 times)
-* Direct explanations, demos, and clear guidance from teachers (mentioned 4 times)
-* Enthusiastic teaching (mentioned 2 times)
-* Friendly, helpful, and safe learning atmosphere (mentioned 2 times)
+* Group work, breakout rooms, and pair programming: working in small groups, pair programming, changing partners, and discussions (made 45 times).
+* Hands-on exercises and practical examples: interactive exercises, real-life examples, practice time, workflow training, and practical coding (made 30 times).
+* Clear explanations and course materials: teacher explanations, good course documentation, references, code snippets, hints, and examples (made 21 times).
+* Interactive sessions and discussions: good engagement, breakout rooms, and valuable live-viewing/sharing (made 15 times).
+* Good atmosphere: friendly, safe, and informal atmosphere helping learning (made 3 times).
+* Frequent breaks: regular pauses (made 6 times).
+* Enthusiastic and knowledgeable teachers: teachers knowing their subject and being supportive (made 4 times).
+* Good teacher/helper-to-student ratio: allowing for individual help when needed (made 3 times).
 
 ### What could be improved
-
-* Unclear exercise instructions, vague goals, or confusion about where to create files/how to structure the repository (mentioned 12 times)
-* Technical issues with VS Code, git, Windows compatibility, and simultaneous commits (mentioned 8 times)
-* Too much theory, long lectures, or dense/fast-paced sessions (mentioned 5 times)
-* Difficulties bridging software engineering concepts into academic, AI, ML, or statistics projects (mentioned 3 times)
-* Disruption caused by changing groups mid-session or people leaving (mentioned 2 times)
-* Messy execution of tools like HackMD or feedback collection methods (mentioned 2 times)
-* Lack of pre-requisite clarity or uneven skill levels among participants (mentioned 2 times)
-* Pacing and rushing through the end of lectures (mentioned 2 times)
+* Unclear instructions or assignment goals: vague exercise goals, requirements, instructions, schedules, and confusing task handovers (made 26 times).
+* Pace, time management, and density of material: sessions feeling too fast, theory-heavy, rushed, exercises cut short, too much lecturing, and dense morning content (made 18 times).
+* Git and technical difficulties: challenges with VS Code, merging, pushing/pulling, screen sharing, sharing code, and everyone committing at the same time (made 20 times).
+* Prerequisites and differing skill levels: differences in prior programming experience, lack of familiarity with tools, and environment setup issues causing friction (made 13 times).
+* Too much GitHub focus: GitHub covered too heavily or needing to be a separate course (made 3 times).
+* Windows compatibility issues: code snippets and commands not working properly on Windows (made 3 times).
+* Desire for more bathroom breaks (made 2 times).
+* Not enough practice time and lack of time for exercises 2 and 3 during the morning (made 5 times).
 
 ## Björn Claremar
 
 Based on 580 pieces of feedback from 34 course days.
 
 ### What learners appreciate
-* Knowledgeable, calm, patient, and clear in explanations (mentioned 10 times)
-* Well-organized, structured, enthusiastic, and encouraging teaching style (mentioned 9 times)
-* Good balance of interactivity, hands-on exercises, breakout rooms, and pair programming (mentioned 10 times)
-* Approachable, attentive, and helpful support during troubleshooting (mentioned 7 times)
-* Flexible, student-oriented pace accommodating different skill levels (mentioned 5 times)
-* Clear documentation, useful materials, and nice introductions (mentioned 5 times)
+* Great material, documentation, and references provided (10 mentions)
+* Knowledgeable, patient, and helpful teaching by Björn Claremar (mentioned 9 times)
+* Good social interaction, breakout rooms, and pair programming (7 mentions)
+* Clear organization and structure by Björn Claremar (mentioned 7 times)
+* Positive energy and approachability of Björn Claremar (mentioned 6 times)
+* Good interactive sessions with plenty of time for exercises and good teacher/helper-to-student ratio (6 mentions)
+* Good course format and interactivity, including breakout rooms and a flexible pace (mentioned 5 times)
+* Valuable, clear, and well-structured courses/workshops and helpful schedule, efficiency, and appropriate time allocation (4 mentions each)
 
 ### What could be improved
-* Pacing issues, such as sessions feeling too dense, theoretical, or rushed (mentioned 10 times)
-* Need for more time to finish practical exercises, breakout rooms, or deeper discussions (mentioned 7 times)
-* Clearer instructions, prerequisites, and advance preparation regarding software setups, cluster logins, and Windows compatibility (mentioned 9 times)
-* More step-by-step walkthroughs, live demonstrations, and clearer expectations before breakout rooms (mentioned 6 times)
-* Technical hurdles with tools like GitHub, FileZilla, terminals, and IDEs (mentioned multiple times)
-* Reducing filler words and hesitation to appear more confident (mentioned 2 times)
+* Include better/more instructions for Windows users regarding file transfer, code snippets, and commands (6 mentions)
+* Improve exercise instructions, make titles/subsections clearer, and avoid putting practical steps in theory parts (6 mentions)
+* Better time management: too much time in the morning/lectures and not enough time for afternoon exercises/file transfer (6 mentions)
+* Clarify prerequisites (e.g., NAISS SUPR account, GitHub usage) prior to the course (3 mentions)
+* Reduce theory and balance pacing in sessions such as Programming Formalisms (mentioned 3 times)
+* Clearer upfront requirements and cluster info, including centralized documentation regarding different HPC clusters (mentioned 3 times)
+* Fix technical issues with clusters (e.g., Bianca not working) and software integrations (VS code, testing modules) (3 mentions)
+* Reduce context switching, frequent group switching, or excessive breakout rooms (3 mentions)
 
 ## Birgitte Brydsö
 
 Based on 244 pieces of feedback from 11 course days.
 
 ### What learners appreciate
-
-* High-quality, extensive, and well-structured course materials and documentation that are useful for future reference (8)
-* Good interactive format, including breakout rooms and exercises (3)
-* Friendly and helpful teachers and organizers (2)
-* The 'type along' and code-along teaching style (2)
-* Good pacing and clear explanations on certain course days (2)
+- Excellent, extensive, and well-put-together course materials and documentation that are very useful for future reference (9)
+- Good course pace and timing overall (3)
+- Engaging teaching style with good interaction, breakout rooms, and practical exercises (2)
+- Helpful preparation and setup instructions (2)
+- Clear explanations and easy-to-follow structure (2)
 
 ### What could be improved
-
-* The teaching pace was sometimes too fast, rushed, or intensive, leaving little time for exercises (13)
-* Instructions and expectations for breakout rooms and exercises need to be clearer (4)
-* Information overload and too many links or confusing setups at the start of the course (3)
-* Screen sharing issues, such as scrolling up and down too fast, making it hard to follow over Zoom (2)
-* Better time management during exercises and sessions (2)
+- The teaching pace was sometimes too fast, rushed, or intensive, leaving little time for exercises (8)
+- More time should be allocated for exercises and going through answers together (3)
+- Breakout rooms were sometimes confusing or not preferred; instructions for exercises should be given clearly before entering them (3)
+- Course materials and multiple links/servers could be organized better to reduce initial confusion (2)
+- Information emails and preparation material should be sent earlier than Sunday (2)
+- Avoid fast scrolling during screen sharing over Zoom, as it makes it hard to follow (1)
+- Provide more detailed exercise solutions (1)
+- Keep terminal windows wider during screen sharing so command lines do not wrap awkwardly (1)
 
 ## Meike Latz
 
 Based on 101 pieces of feedback from 5 course days.
 
 ### What learners appreciate
-* Highly praised lectures and teaching style: informative, well-structured, engaging, methodologically diverse, and great at combining theory and practice (mentioned 10 times)
-* Positive, enthusiastic, upbeat, and motivating personality, with constant encouragement and high energy (mentioned 6 times)
-* Excellent feedback and support, including iterative feedback sessions, peer review, and helpful guidance from teachers (mentioned 5 times)
-* Great balance between interactive sessions, lectures, and independent time to work on own projects and data (mentioned 4 times)
-* Exceptional organization, clear structure, and useful course materials and resources like Notion pages (mentioned 4 times)
-* Flexibility and openness to discussing and using different software tools and vector illustration programs (mentioned 3 times)
-* Punctuality, understanding of everyone's needs, and being approachable and reachable via Slack (mentioned 3 times)
-* Fostering a supportive, highly interactive learning environment and building group connection despite being online (mentioned 2 times)
+* Highly praised lectures and teaching by Meike Latz, described as engaging, informative, well-structured, and utilizing great methodological diversity (3 mentions)
+* Positive attitude, high energy, and friendliness (3 mentions)
+* Excellent course structure, clear learning goals, and a great balance between passive learning, practical exercises, and working on own projects (2 mentions)
+* Continuous support, encouragement, and valuable feedback provided by Meike Latz (2 mentions)
+* Flexibility and openness to discussing and using multiple vector illustration programs
+* Punctuality, understanding of everyone's needs, and approachability via Slack
+* Well-developed practice exercises, software tutorials, and self-study documents for tools like Adobe Illustrator and Inkscape
+* Effective use of breakout rooms, small group work, and sketching sessions to build a supportive learning environment
 
 ### What could be improved
-* Better handle different skill levels in programming and software use (such as separating complete beginners and experienced users) to reduce anxiety and prevent frustration (mentioned 3 times)
-* Clarify the syllabus and course description regarding the extent and role of R programming and graphic design expectations (mentioned 2 times)
-* Allocate more time or allow more flexible working hours for homework, assignments, and learning new software (mentioned 2 times)
+* Provide more clear information in the syllabus and application process regarding expectations (such as required graphical design skills or the prominent role of R)
+* Clarify the workload and expected working hours for assignments, as some found the course required more time than anticipated
+* Allow more time for specific tools like Mermaid
 
 ## Jon Ander Novella
 
 Based on 100 pieces of feedback from 3 course days.
 
 ### What learners appreciate
-
-* Pair programming (mentioned 4 times)
-* Hands-on interactive activities and live-viewing (mentioned 2 times)
-* Using HackMD (mentioned 2 times)
-* Lots of exercises
-* GitHub workflow (CI)
-* Frequent breaks
-* Good level of social interaction and working with people from different fields
-* Enthusiasm and expertise of the teachers
+* Engaging pair programming and interactive hands-on activities (mentioned 5 times)
+* Good balance, right amount of content, and pacing in lectures (mentioned 2 times)
+* Enthusiastic and well-experienced teachers who know what they are talking about
+* Frequent breaks and good social interaction
 
 ### What could be improved
-
-* Unclear or poorly described exercise instructions and material (mentioned 3 times)
-* Too little practice time and rushed sessions (mentioned 3 times)
-* Lectures that are too long, dense, or lack discussion (mentioned 3 times)
-* Difficulty finding or accessing specific presentation slides and materials (mentioned 2 times)
-* Technical issues during pair programming and code sharing (mentioned 2 times)
-* Need for better guidance or platform suggestions before breakout rooms
-* Denser or more complex morning content that is difficult for beginners
-* Unclear handover instructions for activities requiring extra time to understand the task
+* Unclear descriptions, instructions, or handover for exercises, leading to time spent figuring out what to do (mentioned 2 times)
+* Difficulties finding presentation slides and course material on GitHub (mentioned 2 times)
+* Lectures being too long, dense for beginners, or leaving too little practice time
+* Technical issues during pair programming and code sharing
+* Lack of time to finish exercises during sessions
 
 ## Pavlin Mitev
 
@@ -146,22 +137,40 @@ Based on 81 pieces of feedback from 10 course days.
 
 * Pavlin Mitev is organized and helpful (mentioned 4 times)
 * Pavlin Mitev is a great guy (mentioned 2 times)
-* Pavlin Mitev is very calm (mentioned 2 times)
-* Pavlin Mitev is structured, clear, and gives clear instructions (mentioned 2 times)
-* Pavlin Mitev is knowledgeable (mentioned 1 time)
-* Pavlin Mitev helped with login before the seminar (mentioned 1 time)
-* Pavlin Mitev used Mentimeter well (mentioned 1 time)
-* Pavlin Mitev shows transparency about the complexity of commands (mentioned 1 time)
+* Pavlin Mitev is very calm and knowledgeable (mentioned 2 times)
+* Pavlin Mitev is very structured, clear, and gives clear instructions (mentioned 2 times)
+* Pavlin Mitev has great energy and a positive attitude (mentioned 2 times)
+* Pavlin Mitev is transparent about the complexity of commands
+* Pavlin Mitev uses interactive elements like Mentimeter well
+* Pavlin Mitev effectively encourages students to teach each other and uses cold calls well
 
 ### What could be improved
 
-* More time should be allocated for the afternoon sessions and practical exercises, specifically for file transfer and job scheduling (mentioned 5 times)
-* Participants should be given clearer advance information and instructions regarding required software installations and setup (mentioned 4 times)
-* The course content and schedule could be improved, such as providing preparatory material or links beforehand and reordering topics to introduce basic Linux coding before HPC clusters (mentioned 3 times)
-* Instructions in the course pages and materials could be clearer, less repetitive, and have better subsection titles (mentioned 3 times)
-* Technical and access issues should be addressed, including better guidance on logging in from Rackham to Bianca and ensuring tools like Bianca are fully functional (mentioned 3 times)
-* More time should be given for questions during each section (mentioned 1 time)
-* The evaluation document should be formatted to prevent text from being accidentally deleted or edited by others (mentioned 1 time)
+* More time for the sessions with Björn and Pavlin in the afternoon (mentioned on 2024-04-19)
+
+## Marcus Lundberg
+
+Based on 81 pieces of feedback from 4 course days.
+
+### What learners appreciate
+
+* Pair programming (mentioned 4 times)
+* Lots of exercises (mentioned 3 times)
+* Hands-on demos that can be used in the future (mentioned 3 times)
+* Frequent breaks (mentioned 3 times)
+* Using HackMD to code rather than screen sharing (mentioned 3 times)
+* Github workflow / CI (mentioned 2 times)
+* Good level of social interaction (mentioned 2 times)
+* Activity diagrams (mentioned 2 times)
+
+### What could be improved
+
+* Unclear description and explanation of exercises (mentioned 6 times)
+* Too many lectures / Zoom fatigue (mentioned 2 times)
+* Too low tempo in the lectures (mentioned 2 times)
+* Unclear difference between use-case and activity diagrams (mentioned 2 times)
+* Need more time to spend on use-case and activity diagrams (mentioned 2 times)
+* Need better written instructions and descriptions for exercises (mentioned 2 times)
 
 ## Martin Jonsson
 
@@ -169,29 +178,25 @@ Based on 71 pieces of feedback from 4 course days.
 
 ### What learners appreciate
 
-* Accessible presentation style on R (mentioned by 1 learner)
-* Engaging step-by-step format where learners could follow slides to create a graph (mentioned by 1 learner)
+* Accessible presentation and teaching style by Martin Jonsson (2)
+* Interactive and engaging format with break-out rooms and small exercises (2)
+* Useful step-by-step approach in Martin Jonsson's slides to create graphs
 
 ### What could be improved
 
-* Fluency and structure during R sessions, as Martin Jonsson sometimes seemed confused with examples (mentioned by 1 learner)
-* Organisation and placement of the R exercises, which felt slightly out of place and hard to follow (mentioned by 1 learner)
+* Fluency and structure during R sessions taught by Martin Jonsson
+* Clearer explanation of foundational coding concepts before jumping into exercises
 
 ## Lonni Bresancon
 
 Based on 32 pieces of feedback from 2 course days.
 
 ### What learners appreciate
-- Lonni Bresancon is noted for having a positive attitude and high energy (1)
-- Lonni Bresancon is described as upbeat and friendly (1)
-- Having the opportunity for practice and to play around with the tool (1)
-- A very active session with learning in pairs to figure things out (1)
-- A demonstration that helped solve an issue with instruction code lines (1)
-- Better understanding of how to create a repository on GitHub (1)
+* Positive attitude and high energy (1)
+* Being upbeat and friendly (1)
 
 ### What could be improved
-- The talk from Lonni Bresancon was not relevant to the learning objectives and could have been skipped or made clearer that it was optional (1)
-- Struglling to change the layout of both the mind map and flow chart to align with thoughts and story (1)
+* Make sure talks are relevant to the learning objectives, as Lonni Bresancon's talk was felt to be irrelevant (1)
 
 ## Jayant Yadav
 
@@ -199,19 +204,20 @@ Based on 31 pieces of feedback from 4 course days.
 
 ### What learners appreciate
 * Jayant Yadav is organized and helpful (mentioned 4 times)
-* Jayant Yadav is described as a great guy (mentioned 2 times)
+* Jayant Yadav is a great guy (mentioned 2 times)
 * Jayant Yadav is very calm (mentioned 2 times)
-* Jayant Yadav provides clear instructions (mentioned 1 time)
-* Jayant Yadav is structured (mentioned 1 time)
-* Jayant Yadav is transparent about command complexity (mentioned 1 time)
-* Jayant Yadav brings great energy (mentioned 1 time)
-* Jayant Yadav uses Mentimeter well (mentioned 1 time)
+* Jayant Yadav provides good hands-on help when needed
+* Jayant Yadav explains things well along the course material (together with Richèl Bilderbeek and Björn Claremar)
+* Jayant Yadav is knowledgeable
+* Jayant Yadav is transparent about the complexity of the commands
+* Jayant Yadav gives clear instructions
 
 ### What could be improved
-* The section about GPUs and nodes should start more basic (mentioned 1 time)
-* The course would benefit from using winSCP as an alternative to Filezilla (mentioned 1 time)
-* Registration setup and login information should be communicated earlier (mentioned 1 time)
-* The course structure could be adjusted to focus on Linux coding before introducing HPC clusters (mentioned 1 time)
+* The section about GPUs and nodes should start more basic and explain basic computer science terms
+* The structuring of the course could be improved by focusing on Linux coding first before introducing HPC clusters
+* More time could be provided for questions during each section
+* WinSCP could be used as an alternative to Filezilla
+* Information about required setup and creating a login in advance should be communicated more clearly before the course
 
 ## Pedro Ojeda
 
@@ -219,41 +225,23 @@ Based on 31 pieces of feedback from 1 course days.
 
 ### What learners appreciate
 
-* Appreciated the course materials (mentioned 6 times)
-* Found it easy to ask questions, noted that lecturers/organizers were friendly, and liked having time to try things themselves
-* Liked the break-out sessions for asking questions and catching up
-* Liked the 'code along' parts when the pace was appropriate
-* Appreciated that materials were extensive and provided in advance and during the day
+* The course materials are really nice, helpful, extensive, and nicely put together (6 times)
+* It was easy to ask questions, and the lecturers or organizers were friendly (1 time)
+* There was time to try things yourself (1 time)
+* The instructions and code given in the course material on GitHub are good (1 time)
+* The break-out sessions helped to ask questions to peers and catch up (1 time)
+* The 'code along' parts were good when they worked and had an appropriate pace (1 time)
 
 ### What could be improved
 
-* Reduce the teaching speed, avoid rushing through the Zoom call, and allow more time for lectures
-* Improve breakout rooms by making exercise instructions clearer beforehand, better managing time, checking in with students more frequently, and avoiding too much time spent in breakout rooms
-* Provide a single entrance point for materials to reduce information overload and confusion from too many links and folders
-* Give an introduction at the beginning explaining the different UPPMAX servers and the differences between Umeå and Uppsala setups
-* Follow the provided course material instead of presenters using their own material
-* Adjust the order of topics, starting with how to run a simple script and batch mode before virtual environments and pip
-* Slow down screen sharing, as scrolling up and down fast makes it hard to follow over Zoom
-
-## Marcus Lundberg
-
-Based on 12 pieces of feedback from 2 course days.
-
-### What learners appreciate
-* Patient and humble teachers (mentioned 2 times)
-* Clear course materials that walk through the process and train learners to use documentation
-* Interactive learning sessions in a relaxed pace
-* A responsive and flexible teaching team
-* Good breakout rooms combined with lectures
-* The helpful approach of teachers explaining things along the course material
-* A well-structured introduction to Linux bash coding and HPC cluster use
-
-### What could be improved
-* Resolve technical issues during sessions or ensure they are recorded
-* Add a graduate project at the end of the course
-* Use WinSCP as an alternative to Filezilla
-* Communicate clearly in advance that login creation and course setup are required before the course
-* Improve the overall course structure by focusing on Linux coding first before introducing HPC clusters and applications
+* The teaching speed was a bit high, too much information was presented too fast in the Zoom call, and the course felt rushed at times (5 times)
+* Instructions and expectations for the exercises need to be much clearer, especially before entering breakout rooms (3 times)
+* Too much time spent in breakout rooms, or breakout rooms should be dropped (3 times)
+* More time should be spent on code-along sessions and instructions, or lectures should get more time (2 times)
+* Provide a single entrance point for all material to avoid information overflow and confusion with too many links (2 times)
+* Give an introduction at the beginning about the different servers and the big picture of the supercomputer (2 times)
+* Check in more frequently with students during tasks and manage breakout room pacing better (1 time)
+* Avoid fast scrolling during screen sharing on Zoom, as it makes it hard to follow (1 time)
 
 ## Diana Iusan
 
@@ -261,22 +249,21 @@ Based on 9 pieces of feedback from 1 course days.
 
 ### What learners appreciate
 
-* The course days are lovely, fresh, and keep the audience awake (1)
-* Having cameras on is great because it prevents learners from feeling alone (1)
-* The breaks are great, as working for 1.5 to 2 hours is tough (1)
-* Interrupting an exercise for a break is fine (1)
+* The course day was lovely, fresh, and kept the audience awake (1)
+* Cameras on helped learners avoid feeling alone (1)
+* The scheduled breaks were great, and interrupting an exercise for a break was fine (1)
 
 ## Rebecca Pitts
 
 Based on 4 pieces of feedback from 1 course days.
 
 ### What learners appreciate
-* Awesome course material (2 times)
-* Helpful online preparation and setup material
-* Recording of the course material
+* Awesome course material (mentioned 2 times)
+* Helpful online preparation and setup material (mentioned 1 time)
+* Good that the sessions are recorded (mentioned 1 time)
 
 ### What could be improved
-* Record all lectures so learners get the exact taught content
-* Remove the pressure to keep the camera on
-* Fix technical issues regarding running R via the terminal or ssh during practicals
+* Record all lectures so learners get the exact taught content (mentioned 1 time)
+* Remove perceived pressure to keep the camera on (mentioned 1 time)
+* Improve initial troubleshooting for running R via terminal/SSH for practicals (mentioned 1 time)
 
