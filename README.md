@@ -11,7 +11,7 @@
 Overview of my English teaching activities.
 
 - [Rendered page here](https://richelbilderbeek.github.io/teaching/)
-- For an overview of my past Dutch teaching activities, go to [my `lesgeven` repository](https://github.com/richelbilderbeek/lesgeven).
+- For an overview of my past Dutch teaching activities, see [docs/dutch_teaching.md](docs/dutch_teaching.md).
 
 ## Files used by continuous integration scripts
 

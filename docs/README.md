@@ -3,7 +3,7 @@
 Overview of my English teaching activities.
 
 For an overview of my past Dutch teaching activities,
-go to [my `lesgeven` repository](https://github.com/richelbilderbeek/lesgeven).
+see [Dutch teaching activities](dutch_teaching.md).
 
 <!-- markdownlint-disable MD013 --><!-- Badges cannot be split up over lines, hence will break 80 characters per line -->
 
