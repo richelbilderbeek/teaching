@@ -19,7 +19,8 @@ Most recent at the top.
     - 8-12 Feb: NAISS intro week
     - 20-22 Feb: UPPMAX intro week, teach on 20th
     - 19 Mar: File Transfer 102
-    - April 15th: data management day 3: teach git
+    - April 13th-15th: day 1 and 2 maybe TA, data management day 3: teach git
+      Air&Fire, located at SciLifeLab Stockholm, Tomtebodavägen 23, Solna
     - 19-23 Apr: HPC-Python
     - 10-14 May: Programming formalisms
     - 21 May: Arrhenius sens interm
