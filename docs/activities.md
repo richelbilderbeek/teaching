@@ -105,12 +105,23 @@ When       | Title
 
 ## Courses I taught
 
+- 🇳🇱 [Arduino course](https://github.com/richelbilderbeek/ArduinoCourse),
+  in Groningen on Friday evenings
 - 🇳🇱 Biology, secondary school program
+- 🇳🇱 [Biology course](https://github.com/DIYbioGroningen/BioCourse),
+  which turned into a
+  [Nature and Technology course](https://github.com/dpstruwe/N-T-cursus-DJOG)
 - 🇬🇧 C++ for Biologists: a C++ course aimed at biology students in their MSc studies, teaching material is lost
 - 🇬🇧 [Correct C++](https://github.com/richelbilderbeek/correct_cpp): an online C++ course, obsoleted
 - 🇳🇱 [Dojo](https://github.com/djog/dojo.git)
+- 🇳🇱 [C++ for adults](https://github.com/richelbilderbeek/ProgrammerenInCppVoorBeginnersMetCppBuilder), using C++ Builder
 - 🇳🇱 [Makercourse](https://github.com/DIYbioGroningen/Makercourse.git)
 - 🇬🇧 [NBIS Python workshop](https://github.com/NBISweden/workshop-python)
 - 🇳🇱 Physics, secondary school program
 - 🇳🇱 Stagecraft, secondary school program
 - 🇬🇧 [UPPMAX Intro to AWK](https://uppmax.github.io/awk_course/)
+
+## Courses I followed
+
+- 🇳🇱 [Mechatronica](https://github.com/richelbilderbeek/mechatronica):
+  a mechatronics course at MBO level at the Alfa College in Groningen
