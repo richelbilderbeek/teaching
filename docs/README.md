@@ -2,9 +2,6 @@
 
 Overview of my English teaching activities.
 
-For an overview of my past Dutch teaching activities,
-see [Dutch teaching activities](dutch_teaching.md).
-
 <!-- markdownlint-disable MD013 --><!-- Badges cannot be split up over lines, hence will break 80 characters per line -->
 
 [![Check links](https://github.com/richelbilderbeek/teaching/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/teaching/actions/workflows/check_links.yaml)

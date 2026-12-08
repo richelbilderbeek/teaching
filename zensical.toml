@@ -10,7 +10,6 @@ nav = [
   "teaching_material.md",
   "teaching_overview.md",
   "peer_observations/README.md",
-  "dutch_teaching.md",
   { "Misc" = [
     "data/README.md",
     "misc/elixir_evaluation_evaluation/README.md",

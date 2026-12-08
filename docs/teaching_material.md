@@ -13,6 +13,7 @@ My teaching material.
 - 🇬🇧 [3D printing course](https://richelbilderbeek.github.io/3d_skrivningskurs/#__tabbed_1_2)
 - 🇳🇱 [Arduino voor jonge tieners](https://github.com/richelbilderbeek/arduino_voor_jonge_tieners)
 - 🇸🇪 [Arduino för ungdomar](https://richelbilderbeek.github.io/arduino_foer_ungdomar/)
+- 🇳🇱 [C++ voor jonge tieners](https://github.com/richelbilderbeek/cpp_voor_jonge_tieners)
 - 🇳🇱 [Programmeren in C++ voor beginners](https://github.com/richelbilderbeek/ProgrammerenInCppVoorBeginnersMetCppBuilder)
 - 🇬🇧 [Create a plot using `ggplot2`](https://richelbilderbeek.github.io/create_plot_using_ggplot2_course/)
 - 🇳🇱 [git voor jonge tieners](https://github.com/richelbilderbeek/git_voor_jonge_tieners)
@@ -20,11 +21,13 @@ My teaching material.
 - 🇬🇧 [Intro to R](https://richelbilderbeek.github.io/intro_r_course/)
 - 🇬🇧 [Laser cutter course](https://uppsala-makerspace.github.io/laser_cutter_guide/)
 - 🇸🇪 [Lödningskurs](https://richelbilderbeek.github.io/loedningskurs/)
+- 🇳🇱 [mBot voor jonge tieners](https://github.com/richelbilderbeek/mbot_voor_jonge_tieners)
 - 🇬🇧 [Mermaid](https://github.com/richelbilderbeek/lesson_mermaid)
 - 🇸🇪 [OpenSCAD kurs](https://uppsala-makerspace.github.io/openscad_kurs/books/)
 - 🇸🇪 [Processing för ungdomar](https://richelbilderbeek.github.io/processing_foer_ungdomar/)
 - 🇳🇱 [Processing voor jonge tieners](https://github.com/richelbilderbeek/processing_voor_jonge_tieners)
 - 🇬🇧 [UPPMAX Intro to AWK](https://uppmax.github.io/awk_course/)
+- 🇳🇱 [Theatertechniek](https://github.com/richelbilderbeek/theatertechniek)
 - 🇸🇪 [Vinylskärarekurs](https://richelbilderbeek.github.io/vevor_vinyl_cutter_to_t_shirt_manual/)
 
 ## Courses I adapted and/or created part of the materials of
