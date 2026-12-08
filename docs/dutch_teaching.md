@@ -2,10 +2,6 @@
 
 Overview of my past Dutch-spoken teaching activities.
 
-These were originally kept in the
-`richelbilderbeek/lesgeven` repository, which has been merged into
-this one.
-
 ## Teaching material
 
 - [Arduino voor jonge tieners](https://github.com/richelbilderbeek/arduino_voor_jonge_tieners):
