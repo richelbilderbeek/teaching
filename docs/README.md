@@ -10,6 +10,6 @@ see [Dutch teaching activities](dutch_teaching.md).
 [![Check links](https://github.com/richelbilderbeek/teaching/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/teaching/actions/workflows/check_links.yaml)
 [![Check markdown](https://github.com/richelbilderbeek/teaching/actions/workflows/check_markdown.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/teaching/actions/workflows/check_markdown.yaml)
 [![Check spelling](https://github.com/richelbilderbeek/teaching/actions/workflows/check_spelling.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/teaching/actions/workflows/check_spelling.yaml)
-[![Create website](https://github.com/richelbilderbeek/teaching/actions/workflows/create_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/teaching/actions/workflows/create_website.yaml)
+[![Create website](https://github.com/richelbilderbeek/teaching/actions/workflows/create_zensical_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/teaching/actions/workflows/create_zensical_website.yaml)
 
 <!-- markdownlint-enable MD013 -->
