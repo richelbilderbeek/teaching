@@ -328,3 +328,15 @@ mechatronics
 MBO
 Groningen
 Alfa
+ASEE
+Dauer
+Farrington
+Jaiswal
+Massawe
+Menon
+Mentzer
+Mohandas
+Scalable
+SIGCSE
+Wierzbicki
+Yan

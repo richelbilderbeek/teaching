@@ -18,7 +18,8 @@ Mentored                 |Peer/professorial mentorship builds efficacy          
 
 ## References
 
-- `[Chouinard et al., 2025]` Chouinard, A. J., Shihadih, D. S., Lee, S. W., Gutzler, S. J., Heinrich, K. K., Asgari, M., & Shortlidge, E. E. (2025). The Web of TPD Reform: a reflective tool for analyzing and improving teaching professional development programs for teaching assistants. Journal of Microbiology and Biology Education, 26, e0004625-e0004625. https://doi.org/10.1128/jmbe.00046-25
+- `[Chouinard et al., 2025]` Chouinard, A. J., Shihadih, D. S., Lee, S. W., Gutzler, S. J., Heinrich, K. K., Asgari, M., & Shortlidge, E. E. (2025). The Web of TPD Reform: a reflective tool for analyzing and improving teaching professional development programs for teaching assistants. Journal of Microbiology and Biology Education, 26, e0004625-e0004625.
+  [DOI: `10.1128/jmbe.00046-25`](https://doi.org/10.1128/jmbe.00046-25)
 
 - `[Fan et al., 2026]` Fan, J., Wang, W.-L., Lei, X. H., Chen, Y.,
   Liu, S., & McCrickard, S. D. (2026).
@@ -30,13 +31,17 @@ Mentored                 |Peer/professorial mentorship builds efficacy          
 
     This paper discusses 4 things that TAs struggle with.
 
-- `[Marbouti et al., 2020]` Marbouti, F., Rodgers, K. J., Jung, H., Moon, A. C., & Diefes‐Dux, H. A. (2020). Factors That Help and Hinder Teaching Assistants’ Ability to Execute Their Responsibilities. ASEE Annual Conference & Exposition, 23.588.1-23.588.18. https://doi.org/10.18260/1-2--19602
+- `[Marbouti et al., 2020]` Marbouti, F., Rodgers, K. J., Jung, H., Moon, A. C., & Diefes‐Dux, H. A. (2020). Factors That Help and Hinder Teaching Assistants’ Ability to Execute Their Responsibilities. ASEE Annual Conference & Exposition, 23.588.1-23.588.18.
+  [DOI: `10.18260/1-2--19602`](https://doi.org/10.18260/1-2--19602)
 
-- `[Massawe, 2026]` Massawe, S., & Peterson, C. (2026). “I Bring My Country into the Classroom”: Transposed identity negotiation among international teaching assistants in U.S. college writing programs. Journal of International Students, 16, 327-346. https://doi.org/10.32674/rj7mpm25
+- `[Massawe, 2026]` Massawe, S., & Peterson, C. (2026). “I Bring My Country into the Classroom”: Transposed identity negotiation among international teaching assistants in U.S. college writing programs. Journal of International Students, 16, 327-346.
+  [DOI: `10.32674/rj7mpm25`](https://doi.org/10.32674/rj7mpm25)
 
-- `[Mohandas et al., 2020]` Mohandas, L., Mentzer, N., Jaiswal, A., & Farrington, S. (2020). Effectiveness of Undergraduate Teaching Assistants in a First-Year Design Course. ASEE Annual Conference & Exposition. https://doi.org/10.18260/1-2--34503
+- `[Mohandas et al., 2020]` Mohandas, L., Mentzer, N., Jaiswal, A., & Farrington, S. (2020). Effectiveness of Undergraduate Teaching Assistants in a First-Year Design Course. ASEE Annual Conference & Exposition.
+  [DOI: `10.18260/1-2--34503`](https://doi.org/10.18260/1-2--34503)
 
-- `[Smith and Delgado, 2021]` Smith, C. R., & Delgado, C. (2021). Developing a Model of Graduate Teaching Assistant Teacher Efficacy: How Do High and Low Teacher Efficacy Teaching Assistants Compare?. CBE—Life Sciences Education, 20, ar2-ar2. https://doi.org/10.1187/cbe.20-05-0096
+- `[Smith and Delgado, 2021]` Smith, C. R., & Delgado, C. (2021). Developing a Model of Graduate Teaching Assistant Teacher Efficacy: How Do High and Low Teacher Efficacy Teaching Assistants Compare?. CBE—Life Sciences Education, 20, ar2-ar2.
+  [DOI: `10.1187/cbe.20-05-0096`](https://doi.org/10.1187/cbe.20-05-0096)
 
 ???- question "Summary"
 
@@ -46,8 +51,8 @@ Mentored                 |Peer/professorial mentorship builds efficacy          
 
     > Figure 2 of `[Smith and Delgado, 2021]`
 
-
-- `[Smith et al., 2023]` Smith, C. R., Menon, D., Wierzbicki, A., & Dauer, J. M. (2023). Exploring STEM Teaching Assistants’ Self-Efficacy and Its Relation to Approaches to Teaching. CBE—Life Sciences Education, 22, ar6-ar6. https://doi.org/10.1187/cbe.22-06-0115
+- `[Smith et al., 2023]` Smith, C. R., Menon, D., Wierzbicki, A., & Dauer, J. M. (2023). Exploring STEM Teaching Assistants’ Self-Efficacy and Its Relation to Approaches to Teaching. CBE—Life Sciences Education, 22, ar6-ar6.
+  [DOI: `10.1187/cbe.22-06-0115`](https://doi.org/10.1187/cbe.22-06-0115)
 
 - `[Yan, 2025]` Yan, L. (2025).
   Teaching Our Teacher Assistants to Thrive: A Reflexive, Inclusive Approach
@@ -60,10 +65,7 @@ Mentored                 |Peer/professorial mentorship builds efficacy          
 
     This paper mostly presents a TA teaching framework.
 
-    They anwer their question 'How do we identify an effective TA?'
+    They answer their question 'How do we identify an effective TA?'
     with '[having] strong academics and prior experience in the
     target course but also solid, thoughtful views on classroom inclusion and
     diversity'.
-
-    
-

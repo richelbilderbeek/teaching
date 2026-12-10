@@ -8,11 +8,11 @@ and use a course website template.
 
 ## Arguments in both
 
-!!! quote "Same look" 
+!!! quote "Same look"
 
     It would be good for the brand if all courses from
     that organisation look the same
- 
+
 - I can imagine the idea be inspired from commercial companies
 - It signals the opposite of embracing diversity:
   in disallows teachers to fully express themselves at their own course website.
@@ -39,16 +39,16 @@ and use a course website template.
     same course are online.
 
 - I can imagine some people would enjoy this.
-- I would prefer not to: 
-  - In the rare cases I need to, at those time,
-    I can see the older website by going back in the repository's history
-  - I see value in my course website being part museum
-  - multiple live versions means that multiple version need to be maintained
+- I would prefer not to:
+    - In the rare cases I need to, at those time,
+      I can see the older website by going back in the repository's history
+    - I see value in my course website being part museum
+    - multiple live versions means that multiple version need to be maintained
 - I feel a template should be minimal, without any 'nice to have'
   features
 
 !!! quote "Using branches is easy for beginners"
-    
+
     Using branches is easy for beginners.
 
 - I can agree that this may be a valid conclusion
