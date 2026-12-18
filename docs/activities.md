@@ -105,7 +105,7 @@ When       | Title
 
 ## Courses I taught
 
-- 🇳🇱 [Arduino course](https://github.com/richelbilderbeek/ArduinoCourse),
+- 🇳🇱 [Arduino course](https://github.com/djog/arduino_cursus),
   in Groningen on Friday evenings
 - 🇳🇱 Biology, secondary school program
 - 🇳🇱 [Biology course](https://github.com/DIYbioGroningen/BioCourse),
