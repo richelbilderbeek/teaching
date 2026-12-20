@@ -1,0 +1,112 @@
+/*
+ * Teaching / classroom style for the 'teaching' section.
+ *
+ * Subtle on purpose: a page title on a chalkboard,
+ * squared exercise-book paper with a red margin line,
+ * and section titles marked with a highlighter.
+ *
+ * Only used on pages under teaching/, which get <body data-section="teaching">
+ * from docs/javascripts/section.js
+ * (on the combined website: from its section_class.js)
+ */
+
+/* Self-hosted, so no visitor data goes to Google; license in docs/fonts */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/caveat-latin-600-normal.woff2") format("woff2");
+}
+
+body[data-section="teaching"] {
+  --class-chalk-font: "Caveat", "Comic Sans MS", cursive;
+  --class-board: #2f4f3e;
+  --class-board-frame: #8a5a2b;
+  --class-chalk: #f4f1e8;
+  --class-grid: rgba(70, 120, 190, 0.06);
+  --class-margin: rgba(210, 60, 60, 0.35);
+  --class-ink: #1f4e8c;
+  --class-highlighter: rgba(255, 230, 80, 0.55);
+}
+
+[data-md-color-scheme="slate"] body[data-section="teaching"],
+body[data-section="teaching"][data-md-color-scheme="slate"] {
+  --class-grid: rgba(140, 180, 230, 0.05);
+  --class-ink: #8fb8f0;
+  --class-highlighter: rgba(255, 220, 60, 0.3);
+}
+
+/* Squared paper, like a maths exercise book */
+body[data-section="teaching"] .md-main {
+  background-image:
+    linear-gradient(var(--class-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--class-grid) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+}
+
+/* A red margin line to the left of the text */
+@media screen and (min-width: 60em) {
+  body[data-section="teaching"] .md-content__inner {
+    border-left: 2px solid var(--class-margin);
+    padding-left: 1.2rem;
+  }
+}
+
+/* The page title written in chalk on a small blackboard */
+body[data-section="teaching"] .md-typeset h1 {
+  display: inline-block;
+  font-family: var(--class-chalk-font);
+  font-weight: 600;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--class-chalk);
+  padding: 0.4rem 1.2rem 0.5rem;
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.08), transparent 60%),
+    var(--class-board);
+  border: 0.4rem solid var(--class-board-frame);
+  border-radius: 3px;
+  box-shadow: inset 0 0 1.2rem rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.2);
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+body[data-section="teaching"] .md-typeset h1 a {
+  color: inherit;
+}
+
+body[data-section="teaching"] .md-typeset h1 .headerlink {
+  color: rgba(244, 241, 232, 0.5);
+}
+
+/* Section titles marked with a yellow highlighter */
+body[data-section="teaching"] .md-typeset h2 {
+  display: inline-block;
+  padding: 0 0.3rem;
+  background: linear-gradient(
+    to bottom,
+    transparent 45%,
+    var(--class-highlighter) 45%,
+    var(--class-highlighter) 90%,
+    transparent 90%
+  );
+}
+
+/* Sub-titles in blue ink */
+body[data-section="teaching"] .md-typeset h3,
+body[data-section="teaching"] .md-typeset h4 {
+  color: var(--class-ink);
+}
+
+/* A teacher's red tick in front of list items in the content */
+body[data-section="teaching"] .md-typeset ul > li::marker {
+  content: "✓  ";
+  color: rgba(200, 40, 40, 0.75);
+  font-weight: bold;
+}
+
+/* Table headers as a row in an exercise book */
+body[data-section="teaching"] .md-typeset table:not([class]) th {
+  border-bottom: 2px solid var(--class-margin);
+}
