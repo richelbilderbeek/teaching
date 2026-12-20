@@ -76,7 +76,7 @@ My teaching material.
 
 ### Misc
 
-- [Who is Richèl](who_is_richel/README.md): introduces me and my teaching style
+- [About me](about_me/README.md): introduces me and my teaching style
 - [Exercise procedure: duos in breakout rooms](exercise_procedures/duos_in_breakout_rooms.md)
 - [Git workflows](workflows/git_workflow.md)
 - [GitHub workflow](workflows/github_workflow.md)

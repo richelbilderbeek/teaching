@@ -23,8 +23,8 @@ nav = [
     "opinion_pieces/README.md",
     "papers/README.md",
     "reflections/README.md",
-    "who_is_richel/README.md",
   ]},
+  { "About me" = "about_me/README.md"},
 ]
 
 [project.theme]
