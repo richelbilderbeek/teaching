@@ -2,6 +2,7 @@
 
 Here is the data I collect from my teaching.
 
-- [Counts](counts/README.md)
 - [Evaluation results](evaluation_results/README.md)
-- [Satisfaction versus confidence](satisfaction_versus_confidence/README.md)
+
+My research on teaching, such as experiments, literature reviews
+and drafts of papers, is at [my research website](https://richelbilderbeek.github.io/research/).

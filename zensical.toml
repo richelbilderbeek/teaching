@@ -31,7 +31,6 @@ nav = [
     "exercise_procedures/README.md",
     "lesson_plans/README.md",
     "opinion_pieces/README.md",
-    "papers/README.md",
     "reflections/README.md",
   ]},
   { "About me" = "about_me/README.md"},

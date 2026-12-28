@@ -134,9 +134,9 @@ this over rushing our new users.
 ### Number of learners present
 
 Data and scripts can be found at
-[my teaching data](https://richelbilderbeek.github.io/teaching/data/counts/).
+[my research website](https://richelbilderbeek.github.io/research/experiments/counts/).
 
-![Count](../../data/counts/n_learners_per_time_naiss_intro_week_202602.png)
+![Count](n_learners_per_time_naiss_intro_week_202602.png)
 
 ### Learners registering, showing up and filling in an evaluation form
 
