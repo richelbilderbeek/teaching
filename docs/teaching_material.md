@@ -52,7 +52,7 @@ My teaching material.
 
 ## Articles and blog posts I wrote
 
-- [C++ presentations](https://github.com/richelbilderbeek/CppPresentations)
+- [C++ presentations](https://richelbilderbeek.github.io/talks_and_papers/cpp_presentations/)
 - [Continuous integration with Travis CI](https://arne-mertz.de/2017/04/continuous-integration-travis-ci):
   a guest blog post on [Simplify C++](https://arne-mertz.de/)
 - [How to add a custom tree prior to BEAST2](https://github.com/BEAST2-Dev/beast-docs/blob/master/CreateNewTreePrior/CreateNewTreePrior.md)
