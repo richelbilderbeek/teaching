@@ -98,11 +98,11 @@ Wilmer   | 2026-04-13 | [Report](https://github.com/richelbilderbeek/prao_wilmer
 Ada      | 2026-11-06 | [Report](https://github.com/richelbilderbeek/prao_ada_20261106)
 Melker   | 2026-11-09 | [Report](https://github.com/richelbilderbeek/prao_melker_20261109)
 
-## Student projects I supervised
+## MSc projects I supervised
 
-When              | Project
-------------------|---------------------------------------------------------------------------------------------------
-2019-12 - 2020-01 | 'Ignoring mainland extinction. Safe to do so?', a research project by two students at the University of Groningen
+Who                       | When              | Project
+--------------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------
+Damian Over, Dave Nijhuis | 2019-12 - 2020-01 | [Ignoring mainland extinction. Safe to do so?](https://github.com/richelbilderbeek/daisieme_project) (this repository is private)
 
 ## Conferences I visited
 

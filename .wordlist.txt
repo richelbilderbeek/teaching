@@ -360,3 +360,5 @@ bikeshedding
 collegial
 mentorship
 informalr
+Damian
+Nijhuis
