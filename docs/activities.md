@@ -11,7 +11,9 @@ My current and former activities.
 
 - 🇳🇱 [Damsterdojo](https://github.com/djog/damster_dojo) 2019-2021
 - 🇳🇱 [Dojo](https://github.com/djog/dojo) 2015-2021
+- 🇬🇧 [informalr](https://github.com/informalr) 2021
 - 🇸🇪 [Lördagskurser](https://uppsala-makerspace.github.io/loerdagskurser/) 2021-present
+- 🇬🇧 [tresinformal](https://github.com/tresinformal) 2019-2024
 
 ## Courses I teach
 
@@ -95,6 +97,12 @@ Julian   | 2026-03-20 | [Report](https://github.com/richelbilderbeek/prao_julian
 Wilmer   | 2026-04-13 | [Report](https://github.com/richelbilderbeek/prao_wilmer_20260413)
 Ada      | 2026-11-06 | [Report](https://github.com/richelbilderbeek/prao_ada_20261106)
 Melker   | 2026-11-09 | [Report](https://github.com/richelbilderbeek/prao_melker_20261109)
+
+## MSc projects I supervised
+
+Who                       | When              | Project
+--------------------------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------
+Damian Over, Dave Nijhuis | 2019-12 - 2020-01 | [Ignoring mainland extinction. Safe to do so?](https://github.com/richelbilderbeek/daisieme_project) (this repository is private)
 
 ## Conferences I visited
 

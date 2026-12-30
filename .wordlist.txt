@@ -359,3 +359,6 @@ Zensical
 bikeshedding
 collegial
 mentorship
+informalr
+Damian
+Nijhuis
